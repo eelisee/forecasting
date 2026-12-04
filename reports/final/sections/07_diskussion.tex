@@ -1,0 +1,71 @@
+\section{Diskussion}\label{sec:diskussion}
+\paragraph{Antwort auf RQ1.} Ob und wohin eine Arbeit aus Mathematik oder Physik in ein anderes Fachgebiet gelangt, lässt
+sich deutlich besser vorhersagen als mit Basisraten. Das gilt für beide primären Outcomes und beide auswertbaren Horizonte.
+\begin{itemize}
+  \item \textbf{Kontakt:} M1 senkt den Prognosefehler gegenüber der Klimatologie um 27,8\,\% ($h=1$) bzw.\ 28,5\,\% ($h=3$).
+  \item \textbf{Bestätigte Ankunft:} Hier sind es 49,9\,\% bzw.\ 49,5\,\%.
+  \item \textbf{Ex ante:} Mit Information, die schon bei Veröffentlichung feststeht, bleiben 21,3\,\% (Kontakt) und
+        28,0\,\% (Ankunft).
+\end{itemize}
+Die Verbesserung zeigt sich in jedem Testjahr, in beiden Ursprungsfeldern und ohne die Beobachtungen außerhalb des
+Trainingsbereichs. Die drei Kanäle tragen jeweils eigene Information bei, auch ex ante. Die Antwort auf RQ1 ist damit ein
+klares Ja.
+
+\paragraph{Woher der Gewinn kommt.} Die Ergebnisse zeigen zwei Quellen.
+\begin{enumerate}
+  \item \textbf{Was eine Arbeit mitbringt:} die Vorgeschichte des Teams, die Referenzliste und der Text. Diese drei Kanäle
+        tragen etwa gleich viel bei und überlappen stark. Eine naheliegende Lesart: Ideen wandern bevorzugt auf Wegen, die
+        schon bestehen. Eine Arbeit wird eher dort zitiert, wo ihre Quellen herkommen, wo ihre Autoren schon publiziert
+        haben und wovon sie inhaltlich handelt. Die Überlappung passt dazu, denn wer in einem Gebiet publiziert hat, zitiert
+        meist auch dessen Literatur und schreibt in dessen Sprache.
+  \item \textbf{Die ersten Schritte der Diffusion:} bisherige Zitationen, besonders aus dem Feld des Zielgebiets. Sie
+        erklären beim Kontakt etwa ein Viertel des Gewinns, bei der bestätigten Ankunft fast die Hälfte. Auf sie geht auch
+        der Vorsprung des Zitationskanals im Hauptlauf zurück.
+\end{enumerate}
+
+\paragraph{Wie die bestätigte Ankunft zu lesen ist.} Der hohe Skill der bestätigten Ankunft mit allen Merkmalen (0,499)
+überschätzt, was sich ohne Überschneidung mit dem Ereignis vorhersagen lässt. Wenn bis zum Prognosezeitpunkt schon eine
+Zitation aus dem Zielgebiet vorliegt, sehen die akkumulierten Merkmale die Hälfte der Ankunft. Der Ex-ante-Wert (0,280) ist
+die vorsichtige Gegenposition, denn er verzichtet auch auf legitime Information über die angelaufene Diffusion. Der Wert
+ohne Überschneidung, aber mit dieser legitimen Information liegt dazwischen. Mit den vorhandenen Läufen lassen sich die
+beiden Anteile nicht trennen. Beide Werte liegen aber klar über null und über dem Kontakt ex ante. Die bestätigte Ankunft
+ist also nicht schwerer vorherzusagen als der erste Kontakt, obwohl sie seltener ist.
+
+\paragraph{Was das nicht bedeutet.} Die Ergebnisse beschreiben Prognosegüte, keine Wirkungen.
+\begin{itemize}
+  \item Dass Referenzen oder Team-Vorgeschichte Vorhersagekraft haben, heißt nicht, dass eine Arbeit durch andere
+        Referenzen oder andere Koautoren in ein anderes Gebiet gelangen würde.
+  \item Die Kanäle sind korreliert. Die Zerlegung misst nur, wie viel zusätzliche Vorhersagekraft ein Kanal im gegebenen
+        Modell liefert.
+  \item Ein Teil des Signals kann aus den Netzwerken der Autoren stammen statt aus der Idee selbst. Selbstzitationen zählen
+        nie als Ereignis, Zitationen durch Kolleginnen und Kollegen außerhalb des Autorenteams aber schon.
+  \item Die Unterschiede zwischen Mathematik und Physik sind beschreibend. Warum mathematische Arbeiten weiter streuen, wurde
+        nicht untersucht.
+\end{itemize}
+
+\paragraph{M1 oder M2?} M2 ist beim Kontakt um 3,5--3,9 und bei der Ankunft um 2,5--3,1 Prozentpunkte besser. Für die
+Forschungsfrage ist M1 trotzdem das Hauptmodell: Es ist vorab festgelegt, additiv und lässt sich exakt in Kanalbeiträge
+zerlegen. M2 zeigt, dass es weitere Struktur gibt, etwa Wechselwirkungen zwischen Kanälen oder zwischen Kanal und
+Gebietsabstand. Welche das sind, wurde nicht untersucht.
+
+\paragraph{Stärken und Schwächen des Modells.} Gut funktioniert das Modell
+\begin{itemize}
+  \item beim Ranking der Zielgebiete, besonders bei der Ankunft und bei Arbeiten aus der Physik
+        (Median-Rang 1--2 bei der Ankunft);
+  \item bei der Schätzung des Gesamtniveaus mit einem Jahr Horizont in normalen Jahren;
+  \item gleichmäßig über Testjahre und Horizonte.
+\end{itemize}
+Schwach ist es
+\begin{itemize}
+  \item bei Niveauänderungen: beim Kontakt 2016 und bei $h=3$ in den Jahren 2017 und 2018. Die Kalibrierung an einem
+        früheren Jahr kann sie nicht vorwegnehmen;
+  \item bei den breit gestreuten Zielen der Mathematik. Ihre Kontakte in die Sozial- und Wirtschaftswissenschaften und in
+        die Psychologie werden beim Kontakt um 20--37\,\% unterschätzt;
+  \item möglicherweise bei Arbeiten ohne Abstract oder Referenzliste. Ein getrennter Vergleich dieser Gruppe wurde nicht
+        gerechnet.
+\end{itemize}
+
+\paragraph{Einordnung der Effektgröße.} Ein Skill von 0,28 klingt bescheiden. Bei einem Ereignis, das bei rund 0,05\,\% der
+Paare eintritt, ist er aber erheblich. Das zeigt der Top-3-Treffer beim Kontakt: Die Klimatologie liegt bei gut einem
+Viertel, M1 bei mehr als der Hälfte, bei der Ankunft bei 84--87\,\%. Absolut bleiben die Prognosen trotzdem klein. Für ein
+einzelnes Paar ist ein Kontakt auch im besten Fall unwahrscheinlich.

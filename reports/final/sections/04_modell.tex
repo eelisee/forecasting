@@ -1,0 +1,62 @@
+\section{Modell und methodischer Ansatz}\label{sec:modell}
+\paragraph{Merkmale.} Jede Beobachtung erhält 35 Merkmale in acht Blöcken. Sie stammen aus drei Kanälen und einer Basis:
+\begin{itemize}
+  \item \textbf{Basis:} Alter der Arbeit, Abstand zwischen Ursprungs- und Zielgebiet (gleiches Feld, gleiche Domäne,
+        andere Domäne), Zahl der Referenzen und Autoren, Kennzeichen für fehlende Angaben, Größe und Wachstum des
+        Zielgebiets sowie die bisherige Popularität (Zitationen und schon erreichte Gebiete).
+  \item \textbf{Sozialer Kanal:} frühere Werke des Teams im Zielgebiet und dessen thematische Breite; außerdem spätere
+        Arbeiten der Autoren selbst im Zielgebiet (Selbstzitationen bis zum Prognosezeitpunkt).
+  \item \textbf{Zitationskanal:} der Anteil der Referenzen im Zielgebiet und dessen Feld, die Breite der Referenzliste sowie
+        Zitationen aus dem Feld des Zielgebiets bis zum Prognosezeitpunkt.
+  \item \textbf{Semantischer Kanal:} TF-IDF-Ähnlichkeit zwischen Titel und Abstract der Arbeit und den Beispieltexten jedes
+        Zielgebiets, je Ursprungsjahr nur mit damals vorhandenen Texten. Embeddings sind nicht implementiert.
+\end{itemize}
+Merkmale, die erst nach der Veröffentlichung entstehen, verwenden nur Information bis zum Prognosezeitpunkt.
+
+\paragraph{Modelle.}
+\begin{itemize}
+  \item \textbf{B0} ist eine Klimatologie: die historische Ereignisrate je Altersklasse und Gebietspaar, mit Rückgriff auf
+        gröbere Ebenen, wenn eine Zelle wenige Daten hat. Sie weiß nichts über die einzelne Arbeit.
+  \item \textbf{B1} ist ein einfaches Gravitationsmodell aus Gebietsgröße, bisherigen Zitationen, Alter und Abstand.
+  \item \textbf{M1}, das Modell der Studie, ist eine penalisierte logistische Regression. Stetige Merkmale gehen als
+        Splines ein, Gebiete als Kategorien. M1 wird für alle acht Kombinationen der drei Kanäle geschätzt (Ablation).
+        Weil das Modell additiv ist, lässt sich jede Prognose exakt in Kanalbeiträge zerlegen.
+  \item \textbf{M2}, ein Gradient-Boosting-Modell auf allen Merkmalen, prüft, ob ein flexibles Modell mehr findet.
+\end{itemize}
+
+\paragraph{Training und Bewertung.} Für jedes Testjahr $T$ und jeden Horizont $h$ gilt:
+\begin{itemize}
+  \item Trainiert wird auf Ursprungsjahren bis $T-h-1$. Alle Ereignisse werden genutzt, je Arbeit und Jahr aber nur 20
+        Nicht-Ereignisse, mit exakt korrigierenden Gewichten.
+  \item Am Jahr $T-h$ werden Einstellungen und eine isotone Kalibrierung gewählt, danach wird bis $T-h$ neu geschätzt.
+  \item Bewertet wird am Jahr $T$ auf allen Beobachtungen.
+  \item Kein Label der Trainings- oder Validierungsdaten reicht über $T$ hinaus.
+\end{itemize}
+Für $h=3$ entfällt dadurch das Testjahr 2015, für $h=5$ jedes Testjahr: Das Training bräuchte Ursprungsjahre vor 2012.
+
+\paragraph{Ex-ante-Variante.} Einige Merkmale beschreiben die Diffusion, die bis zum Prognosezeitpunkt schon angelaufen ist:
+\begin{itemize}
+  \item die bisherigen Zitationen und erreichten Gebiete (Basis);
+  \item die Selbstzitationen der Autoren im Zielgebiet (sozial);
+  \item die Zitationen aus dem Feld des Zielgebiets (Zitation).
+\end{itemize}
+Das ist legitime Information. Bei der bestätigten Ankunft kann sie aber schon die erste der beiden nötigen Zitationen
+enthalten. Deshalb wird die Kanalzerlegung zusätzlich \emph{ex ante} wiederholt, nur mit Merkmalen, die bei
+Veröffentlichung feststehen: Team-Vorgeschichte, Referenzen und Text. Diese Variante ist vorab als Sekundäranalyse
+festgelegt. Sie enthält B0 und die acht M1-Varianten; B1 und M2 nutzen spätere Information und fehlen deshalb.
+
+\paragraph{Wie die Ergebnisse zu lesen sind.} Ein Modell liefert für jedes noch nicht erreichte Zielgebiet eine
+Wahrscheinlichkeit. Die meisten Werte sind sehr klein: Bei einem Jahr Horizont kommt auf rund 2\,000 Paare ein Kontakt.
+Die Hauptkennzahl ist der \emph{Log-Score}, die mittlere Überraschung des Modells über das tatsächlich Eingetretene. Daraus
+berechnet sich der \emph{Skill}: $1 - \text{Log-Score(Modell)}/\text{Log-Score(Referenz)}$. Ein Skill von 0,20 gegenüber
+B0 bedeutet 20\,\% weniger Prognosefehler als die Klimatologie. Unsicherheit wird mit einem Bootstrap über Arbeiten
+geschätzt (200 Wiederholungen; alle Beobachtungen einer Arbeit bleiben zusammen). Ergänzend werden berichtet:
+\begin{itemize}
+  \item das Verhältnis von beobachteten zu erwarteten Ereignissen (1 = gut kalibriert);
+  \item wie oft das tatsächlich erreichte Gebiet unter den drei bzw.\ zehn höchsten Prognosen einer Arbeit steht
+        (Top-3- und Top-10-Treffer je Arbeit und Jahr);
+  \item der Rang jedes einzelnen Ereignisses unter den Prognosen derselben Arbeit im selben Jahr (Median-Rang).
+\end{itemize}
+Liegen Merkmale einer Testbeobachtung außerhalb des Bereichs der Trainingsdaten von M1, wird sie gekennzeichnet. Alle
+Modelle werden zusätzlich auf den übrigen Beobachtungen bewertet (\texttt{pooled\_supported.csv}, Sensitivitätsanalyse).
+Primär bleibt die Bewertung über alle Beobachtungen (\texttt{pooled.csv}).

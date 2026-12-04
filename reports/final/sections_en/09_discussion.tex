@@ -1,0 +1,88 @@
+\section{Discussion}\label{sec:discussion}
+\subsection{Answer to RQ1}
+Whether and where a paper from mathematics or physics is taken up in another field can be forecast much better than
+with base rates. This holds for both primary outcomes and for both horizons that could be evaluated.
+\begin{itemize}
+  \item \textbf{Contact:} M1 reduces the climatology's forecast error by 27.8\% ($h=1$) and 28.5\% ($h=3$).
+  \item \textbf{Confirmed arrival:} the reduction is 49.9\% and 49.5\%.
+  \item \textbf{Ex ante:} with information available at publication, 21.3\% (contact) and 28.0\% (arrival) remain.
+\end{itemize}
+The improvement appears in every test year, in both origin fields and without the rows outside the training range.
+Each of the three channels contributes information of its own, also ex ante. The answer to RQ1 is therefore a clear
+yes, within the limits of Section~\ref{sec:limits}.
+
+\subsection{Where the forecasting gain comes from}
+The results point to two sources.
+\begin{enumerate}
+  \item \textbf{What a paper brings with it:} the team's earlier work, the reference list and the text. These three
+        channels contribute about equally and overlap strongly. A natural reading is that ideas tend to travel along
+        paths that already exist. A paper is more likely to be cited where its sources come from, where its authors
+        have published before and where its subject matter belongs. The overlap fits this reading: someone who has
+        published in a field usually also cites its literature and writes in its language.
+  \item \textbf{The first steps of diffusion:} citations received so far, especially from the destination's field. They
+        account for about a quarter of the gain for contact and almost half for arrival. They also explain the lead of
+        the citation channel in the main runs.
+\end{enumerate}
+
+\subsection{How to read the confirmed-arrival result}
+The high skill for confirmed arrival with all features (0.499) overstates what can be forecast without overlap with
+the event. Once a citation from the destination subfield exists by the forecast moment, the accumulated features see
+half of the arrival. The ex-ante value (0.280) is the cautious counterpart, because it also gives up legitimate
+information about diffusion already under way. The value without overlap but with this legitimate information lies
+in between. The available runs cannot separate the two parts. Both values are, however, clearly above zero and above
+the ex-ante value for contact. Confirmed arrival is thus not harder to forecast than first contact, although it is
+rarer.
+
+\subsection{Where the model works well and where it does not}
+The model works well
+\begin{itemize}
+  \item at ranking the destinations of a paper, especially for confirmed arrival and for papers from physics (median
+        rank 1--2 for arrival);
+  \item at estimating the overall level with a one-year horizon in ordinary years;
+  \item consistently across test years and horizons.
+\end{itemize}
+It works less well
+\begin{itemize}
+  \item when the level changes: for contact in 2016 and at the three-year horizon in 2017 and 2018. A recalibration on an
+        earlier year cannot anticipate such changes;
+  \item for the widely spread destinations of mathematics. Its contacts with the social sciences, economics and
+        psychology are underestimated by 20--37\%;
+  \item possibly for papers without an abstract or reference list. A separate evaluation of this group was not carried out.
+\end{itemize}
+
+\subsection{What can and cannot be concluded}
+The results support the following conclusions:
+\begin{itemize}
+  \item The three channels carry real, out-of-sample predictive information about where papers from mathematics and
+        physics are cited, beyond field sizes, popularity and typical field-to-field rates.
+  \item Most of this information is already available at publication.
+  \item The gains are robust to the choice of test year, horizon (one or three years), origin field and the treatment of
+        unsupported forecasts.
+\end{itemize}
+They do \emph{not} support the following conclusions:
+\begin{itemize}
+  \item \textbf{Causal claims.} That references or team history have predictive value does not mean that a paper would
+        reach another field if it had cited other works or had other co-authors.
+  \item \textbf{A ranking of mechanisms.} The channels are correlated. The decomposition measures how much additional
+        predictive information a channel provides within this model, not how important a mechanism is. Part of the
+        signal may come from the authors' networks rather than from the idea itself: self-citations never count as
+        events, but citations by colleagues outside the author team do.
+  \item \textbf{Validated forecasts for the future.} The test years were exposed during development, the confirmation
+        years have not been opened, and no forecasts for future years have been issued and checked.
+  \item \textbf{Other fields.} The results concern mathematics and physics. Whether they hold for other origin fields is
+        open.
+  \item \textbf{Explanations of the field differences.} The differences between mathematics and physics are descriptive.
+        Why mathematical papers spread more widely was not studied.
+\end{itemize}
+
+\subsection{M1 or M2?}
+M2 is better than M1 by 3.5--3.9 percentage points for contact and 2.5--3.1 for arrival. M1 nevertheless remains the
+main model for the research question. It was specified in advance, it is additive, and it can be split exactly into
+channel contributions. M2 shows that further structure exists, for example interactions between channels or between a
+channel and the distance of the fields. Which interactions these are was not studied.
+
+\subsection{How large is the effect?}
+A skill of 0.28 may sound modest. For an event that occurs for about 0.05\% of the pairs, it is substantial. The top-3
+hit rate for contact illustrates this: the climatology finds a reached subfield among its three highest forecasts in
+about a quarter of the cases, M1 in more than half, and for confirmed arrival in 84--87\%. In absolute terms the
+forecasts remain small. For a single pair, a contact within a year is unlikely even in the best case.

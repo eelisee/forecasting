@@ -1,0 +1,25 @@
+field_id,field,period,years_with_evidence,criterion,criterion_status,hard,evidence,result,threshold,n,n_eff,estimate,lo,hi,n_papers,references
+26,Mathematics,2004-2008,"",P4,proposal,false,pending: needs audit group(s) C,pending,,,,,,,,
+26,Mathematics,2004-2008,"",P5,proposal,false,"pending: needs audit group(s) C, C2",pending,,,,,,,,
+26,Mathematics,2009-2013,"2012,2013",P4,proposal,false,"dry-run sample (stratified, 20 papers per field-year, weighted; indicative); period only partly covered",indeterminate,0.95,40,26.3,0.9765671336537478,0.8347392764882925,0.9971002094570852,,
+26,Mathematics,2009-2013,"2012,2013",P5,proposal,false,dry-run reference lookups (all references of the sampled papers; weighted; indicative); period only partly covered,indeterminate,0.95,,,0.959256247335769,0.9339615443736335,0.9845509502979044,34,812
+26,Mathematics,2014-2018,"2014,2015,2016,2017,2018",P4,proposal,false,"dry-run sample (stratified, 20 papers per field-year, weighted; indicative)",pass,0.95,100,68.0,0.9788605770217307,0.9113136492991476,0.9952304290044007,,
+26,Mathematics,2014-2018,"2014,2015,2016,2017,2018",P5,proposal,false,dry-run reference lookups (all references of the sampled papers; weighted; indicative),indeterminate,0.95,,,0.9607736341729439,0.9495533701641208,0.9719938981817671,88,2420
+26,Mathematics,2019-2024,2019,P4,proposal,false,"dry-run sample (stratified, 20 papers per field-year, weighted; indicative); period only partly covered",indeterminate,0.95,20,14.4,1.0,0.7894955936172426,1.0,,
+26,Mathematics,2019-2024,2019,P5,proposal,false,dry-run reference lookups (all references of the sampled papers; weighted; indicative); period only partly covered,pass,0.95,,,0.9791420031991804,0.9609557645137411,0.9973282418846198,18,549
+31,Physics and Astronomy,2004-2008,"",P4,proposal,false,pending: needs audit group(s) C,pending,,,,,,,,
+31,Physics and Astronomy,2004-2008,"",P5,proposal,false,"pending: needs audit group(s) C, C2",pending,,,,,,,,
+31,Physics and Astronomy,2009-2013,"2012,2013",P4,proposal,false,"dry-run sample (stratified, 20 papers per field-year, weighted; indicative); period only partly covered",indeterminate,0.95,40,26.3,1.0,0.8724601171698144,1.0,,
+31,Physics and Astronomy,2009-2013,"2012,2013",P5,proposal,false,dry-run reference lookups (all references of the sampled papers; weighted; indicative); period only partly covered,pass,0.95,,,0.9880975031086907,0.9797983827337132,0.9963966234836682,32,1209
+31,Physics and Astronomy,2014-2018,"2014,2015,2016,2017,2018",P4,proposal,false,"dry-run sample (stratified, 20 papers per field-year, weighted; indicative)",pass,0.95,100,70.0,1.0,0.9479991957581931,0.9999999999999999,,
+31,Physics and Astronomy,2014-2018,"2014,2015,2016,2017,2018",P5,proposal,false,dry-run reference lookups (all references of the sampled papers; weighted; indicative),pass,0.95,,,0.9873687564649904,0.9825553181256429,0.992182194804338,86,3531
+31,Physics and Astronomy,2019-2024,2019,P4,proposal,false,"dry-run sample (stratified, 20 papers per field-year, weighted; indicative); period only partly covered",indeterminate,0.95,20,15.7,0.9657133896995769,0.7523040322554604,0.9961861155246543,,
+31,Physics and Astronomy,2019-2024,2019,P5,proposal,false,dry-run reference lookups (all references of the sampled papers; weighted; indicative); period only partly covered,indeterminate,0.95,,,0.9669424877568472,0.9365307248967089,0.9973542506169856,17,666
+17,Computer Science,2004-2008,"",P4,proposal,false,pending: needs audit group(s) C,pending,,,,,,,,
+17,Computer Science,2004-2008,"",P5,proposal,false,"pending: needs audit group(s) C, C2",pending,,,,,,,,
+17,Computer Science,2009-2013,"",P4,proposal,false,pending: needs audit group(s) C,pending,,,,,,,,
+17,Computer Science,2009-2013,"",P5,proposal,false,"pending: needs audit group(s) C, C2",pending,,,,,,,,
+17,Computer Science,2014-2018,"",P4,proposal,false,pending: needs audit group(s) C,pending,,,,,,,,
+17,Computer Science,2014-2018,"",P5,proposal,false,"pending: needs audit group(s) C, C2",pending,,,,,,,,
+17,Computer Science,2019-2024,"",P4,proposal,false,pending: needs audit group(s) C,pending,,,,,,,,
+17,Computer Science,2019-2024,"",P5,proposal,false,"pending: needs audit group(s) C, C2",pending,,,,,,,,

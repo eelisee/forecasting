@@ -1,0 +1,147 @@
+\section{Features and models}\label{sec:models}
+\subsection{Features: what the models know about each pair}
+Each row (paper, destination subfield, origin year) is described by 35 features: 32 numerical features in eight
+blocks and three categorical identifiers. Table~\ref{tab:features} lists them. Two properties matter for the
+research question.
+\begin{itemize}
+  \item \textbf{Channel.} The \emph{base} contains controls that every model may use. The other blocks belong to one of
+        the three channels of RQ1: social, citation or semantic.
+  \item \textbf{Timing.} A block is \emph{ex ante} if it is fixed when the paper is published (e.g.\ its reference list),
+        or \emph{accumulated} if it describes the diffusion that has already happened by the forecast moment (e.g.\
+        citations received so far). Accumulated features use only information dated up to the end of the origin
+        year $t$.
+\end{itemize}
+
+\begin{table}[p]\centering\footnotesize
+\caption{The 35 features. ``$g$'' is the destination subfield, ``$t$'' the origin year. The team consists of the
+first five authors and the last author. ``Rao--Stirling diversity'' measures how widely a set of works is spread over
+subfields, taking into account how far apart the subfields are (distance 0 for the same subfield, 1/3 for the same
+field, 2/3 for the same domain, 1 otherwise).}\label{tab:features}
+\begin{tabular}{p{3.5cm}p{1.5cm}p{1.9cm}p{7.3cm}}\toprule
+Feature & Channel & Timing & Meaning\\\midrule
+\multicolumn{4}{l}{\textit{Controls (block \code{ctl\_})}}\\
+age in months & base & ex ante & months from publication to the end of year $t$\\
+distance class & base & ex ante & same field / same domain / other domain (Section~\ref{sec:background})\\
+number of references & base & ex ante & length of the reference list\\
+number of authors & base & ex ante & number of authors\\
+publication month & base & ex ante & month of publication\\
+no abstract & base & ex ante & flag: no abstract recorded\\
+no known references & base & ex ante & flag: no reference list recorded\\
+no authors & base & ex ante & flag: no author information\\
+many authors & base & ex ante & flag: more than 50 authors\\
+date 1 January & base & ex ante & flag: publication date recorded as 1 January (often an imprecise date)\\
+origin subfield, destination subfield, destination field & base & ex ante & categorical identifiers\\
+\multicolumn{4}{l}{\textit{Exposure (block \code{exp\_})}}\\
+size of $g$ & base & ex ante & logarithm of the number of works published in $g$ in year $t$\\
+growth of $g$ & base & ex ante & logarithmic growth of $g$ over the three years up to $t$\\
+\multicolumn{4}{l}{\textit{Popularity (block \code{pop\_})}}\\
+citations to date & base & accumulated & logarithm of eligible citations received up to $t$\\
+citations in year $t$ & base & accumulated & logarithm of eligible citations received in year $t$\\
+subfields reached & base & accumulated & number of subfields already contacted\\
+reached in same field / other domain & base & accumulated & number of contacted subfields in the paper's field and in other domains\\
+\multicolumn{4}{l}{\textit{Team history (block \code{team\_}, social channel)}}\\
+prior works & social & ex ante & logarithm of the team's works published before the paper's year\\
+share in $g$ / in $g$'s field & social & ex ante & share of these earlier works whose primary subfield is $g$ / lies in $g$'s field\\
+any work in $g$ & social & ex ante & flag: at least one earlier work in $g$\\
+team diversity & social & ex ante & Rao--Stirling diversity of the team's earlier subfields\\
+\multicolumn{4}{l}{\textit{Carriers (block \code{car\_}, social channel)}}\\
+self-citations in $g$ & social & accumulated & logarithm of the authors' own later works in $g$ that cite the paper, up to $t$\\
+any self-citation in $g$ & social & accumulated & flag for the same\\
+\multicolumn{4}{l}{\textit{References (block \code{ref\_}, citation channel)}}\\
+reference share in $g$ / in $g$'s field & citation & ex ante & share of the paper's references whose subfield is $g$ / lies in $g$'s field\\
+reference diversity & citation & ex ante & Rao--Stirling diversity of the reference list\\
+\multicolumn{4}{l}{\textit{Stepping stones (block \code{step\_}, citation channel)}}\\
+citations from $g$'s field & citation & accumulated & logarithm of eligible citations up to $t$ from works in $g$'s field\\
+soft exposure & citation & accumulated & sum of the topic scores for $g$ over all eligible citing works up to $t$\\
+\multicolumn{4}{l}{\textit{Lexical (block \code{lex\_}, semantic channel)}}\\
+text similarity & semantic & ex ante & TF-IDF cosine similarity between the paper's title and abstract and the texts of $g$\\
+similarity rank & semantic & ex ante & percentile rank of $g$ among all subfields by text similarity for this paper\\
+text unavailable & semantic & ex ante & flag: no usable English text\\\bottomrule
+\end{tabular}\end{table}
+
+\paragraph{How the text similarity is computed.} For each origin year $t$, a TF-IDF vocabulary (at most 30,000 terms,
+English stop words removed) is fitted on the example texts of all subfields published up to $t$: 150 texts per
+subfield over the whole period. Each subfield is represented by the normalised average of its texts. The paper's
+title and abstract are compared with each subfield by cosine similarity. Only English texts are used; for papers
+without an abstract the title alone is used. No word embeddings or neural language models are used.
+
+\paragraph{The soft exposure feature.} A citing work may have $g$ among its topics with a low confidence score, too
+low to count as a contact. The soft exposure adds up these scores. It thus measures how close the paper's citing
+works already are to $g$. For confirmed arrival this feature, together with the citations from $g$'s field, can
+already contain the first of the two citations that make up the event. This is the reason for the ex-ante variant
+(Section~\ref{sec:exante-method}).
+
+\subsection{Four models}
+All models produce, for every row, a probability $q$ between 0 and 1. They differ in what they know and how flexible
+they are.
+
+\paragraph{B0: hierarchical climatology.} B0 knows nothing about the individual paper. It estimates the historical
+event rate for groups of similar pairs, defined by a two-year age band and the pair of origin and destination
+subfields. Many of these groups are small. Their rates are therefore \emph{shrunk} towards the rate of a larger parent
+group, in three levels: (distance class $\times$ age band) $\rightarrow$ (origin field $\times$ destination field
+$\times$ age band) $\rightarrow$ (origin subfield $\times$ destination subfield $\times$ age band). At each level the
+rate of a group with weighted events $E$ and weighted rows $N$ is
+\[ \hat r = \frac{E + \kappa}{N + \kappa/\hat r_{\text{parent}}}, \]
+which is the observed rate after adding $\kappa$ pseudo-events at the parent's rate. The strength $\kappa$ is chosen
+on the validation year from $\{0.5, 2, 8\}$. B0 is the reference against which skill is measured. It answers the
+question: how well can one forecast if one only knows which fields usually cite which?
+
+\paragraph{B1: gravity model.} B1 is an unpenalised logistic regression with five inputs: the size of the destination
+subfield, the paper's citations to date, its age, and two indicators for the distance class. It represents the
+intuition that large fields and already popular papers produce more citations.
+
+\paragraph{M1: the channel model.} M1 is the model of the study. It is a logistic regression:
+\[ \operatorname{logit} q = \beta_0 + f_{\text{base}}(x_{\text{base}}) + f_{\text{social}}(x_{\text{social}})
+   + f_{\text{citation}}(x_{\text{citation}}) + f_{\text{semantic}}(x_{\text{semantic}}), \]
+where each $f$ is a sum of terms for the features of the block.
+\begin{itemize}
+  \item Continuous features enter as \emph{restricted cubic splines} with knots at the 5th, 27.5th, 50th, 72.5th and
+        95th percentiles of the training values. The curve is flexible between the outer knots and linear beyond them.
+  \item Binary features enter linearly. Discrete features with at most 12 values enter as indicators.
+  \item A missing value is replaced by the training median and flagged by an extra indicator.
+  \item The destination subfield, the origin subfield and the pair (origin field, destination field) enter as
+        categorical effects.
+  \item All coefficients are estimated with an L2 (ridge) penalty. Its strength is chosen on the validation year from
+        $C \in \{0.01, 0.1, 1\}$, where larger $C$ means a weaker penalty.
+\end{itemize}
+Because the model is additive on the logit scale, each forecast can be split exactly into the contributions of the
+base and of each channel. M1 is fitted for all eight combinations of the three channels, from the base alone to all
+three channels (Section~\ref{sec:evaluation}).
+
+\paragraph{M2: gradient boosting.} M2 is a histogram gradient-boosting classifier on all 35 features, with the
+subfield identifiers as categories and missing values handled natively. It can capture non-linear effects and
+interactions that M1 cannot. Its settings are a learning rate of 0.05 and at least 200 rows per leaf. Four
+combinations of tree size (7 or 15 leaves) and L2 regularisation (1 or 10) are tried on the validation year, and the
+number of trees (at most 400) is chosen by early stopping on that year. M2 is not the model of the study. It tests
+whether a flexible model finds more predictive structure.
+
+\subsection{Calibration}
+A probability forecast is \emph{calibrated} if, among all pairs that receive a forecast of about 0.01, about 1\% have
+an event. Each model's forecasts are recalibrated with a map fitted on the validation year. The map is an isotonic
+(monotone) regression of the outcome on the raw forecast. With rare events, a plain isotonic fit would assign zero
+probability to ranges without events, which would make the log score infinite if an event occurred there later. Each
+step of the map is therefore pooled with a prior worth two expected events, centred on the step's mean forecast times
+the overall ratio of observed to expected events. The map keeps the ranking of the raw forecasts and corrects their
+level. Both the raw and the calibrated forecasts are evaluated; the calibrated ones are the main results.
+
+\subsection{Ex-ante variant}\label{sec:exante-method}
+The accumulated blocks (popularity, carriers and stepping stones) are legitimate information: at the end of year $t$
+one does know who has cited a paper so far. For confirmed arrival, however, they can already contain half of the
+event: once the first of the two required citations exists, the stepping-stone features see it. To show how much of
+the forecasting skill depends on this, the channel analysis is repeated \emph{ex ante}: with only the blocks known at
+publication (controls, exposure, team history, references and text). This variant was fixed in advance as a
+secondary analysis. It contains B0 and the eight M1 variants; B1 and M2 use citations to date and are left out.
+
+\subsection{Settings chosen on the validation years}
+Table~\ref{tab:settings} lists the settings selected in the validation years. Two observations are relevant for the
+limitations. B0 always chose the weakest shrinkage and M1 always the weakest penalty of the candidate values, that is,
+both settings lie at the edge of the search grid. For M2 the number of trees reached the maximum of 400 in two test
+years of the three-year contact runs.
+
+\begin{table}[H]\centering\small
+\caption{Settings chosen on the validation years (all test years of a run).}\label{tab:settings}
+\begin{tabular}{lccccc}\toprule
+ & B0 & M1 (all channels) & \multicolumn{3}{c}{M2}\\\cmidrule(lr){4-6}
+Run & $\kappa$ & $C$ & leaves & L2 & trees\\\midrule
+\tabinput{tables_en/settings.tex}
+\bottomrule\end{tabular}\end{table}

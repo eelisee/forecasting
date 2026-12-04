@@ -1,0 +1,11 @@
+{
+  "profile": "dryrun",
+  "purpose": "Target papers of the dry-run pilot. They never enter another sample (sample.exclude_targets_of); their 2019-2021 outcomes were inspected on 17 Nov 2026 (decisions log, PD-1).",
+  "source_table": "data/dryrun/normalized/targets.parquet",
+  "source_table_created": "2026-11-16T23:53:26+00:00",
+  "source_run": "dryrun_20261117T001708Z",
+  "rows": 320,
+  "sha256_csv": "55d9cdad4670cfcac6151a2a50da91fad93e6fa68f744cfbcef3124d7f2c3181",
+  "sha256_sorted_ids": "ed6f1c2978b25f55059f801297dc16c13a9d04b8e4e8cf563711c182509bc0ee",
+  "extracted": "2026-11-19"
+}

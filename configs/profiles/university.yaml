@@ -1,0 +1,31 @@
+# UNIVERSITY HARVEST - scenario S1, decided 21 Nov 2026 (D2): Mathematics (26) and Physics and Astronomy (31) from
+# base.yaml, 2004-2024, 1,000 articles per field-year (42,000), strata 10/20/30/40%, the 320 dry-run papers excluded.
+# Computer Science and the S2 profile are not part of the university harvest (S2 profile archived).
+# D1 (21 Nov): field-years whose abstract coverage is clearly below 50% in the coverage audit are listed in
+# sample.exclude_field_years before the harvest is frozen; nothing else is excluded for abstract coverage.
+# Spending caps: set by the owner (not changed by the assistant). Freeze with `dfx harvest --show` / `--approve <hash>`.
+profile: university
+source:
+  spend_limit_usd: 27.00   # approved by the owner on 21 Nov 2026: maximum for the S1 harvest; no automatic increase
+  daily_limit_usd: 35.00   # owner, 21 Nov 2026 (35 USD prepaid); the total cap above still applies
+  require_reported_cost: true   # stop if a paid response does not report its cost
+  max_retries: 10          # network errors, timeouts, HTTP 429 and 5xx: up to 10 attempts per request
+  max_backoff_s: 300       # waits 1, 2, 4 ... 256, 300 s (+ up to 50% jitter): about 17-25 minutes in total
+sample:
+  publication_years: [2004, 2024]
+  papers_per_field_year: 1000
+  atlas_text_per_subfield: 150
+  atlas_text_years: [2004, 2024]
+  size_years: [2003, 2025]
+  # The 320 dry-run papers stay out of the study sample: their 2019-2021 outcomes were inspected on
+  # 17 Nov 2026. Needs data/dryrun/normalized/targets.parquet; the harvest stops if it is missing.
+  exclude_targets_of: [dryrun]
+  exclude_field_years: []    # D1: fill from data/audit/executed/report.md (field-years 'fail' on P1), e.g. [[26, 2004]]
+harvest:
+  stages: [subfields, targets, citers, refs, author_histories, sizes, atlas_text]
+  validate_cites_n: 20
+evaluation:
+  # Development test origins (Part A, A4). Confirmation origins 2019-2021 are scored once, after the model
+  # freeze at G3, through evaluation.freeze_record; the code refuses them before that (decisions log, PD-1).
+  test_origins: [2015, 2016, 2017, 2018]
+  confirmation_origins: [2019, 2020, 2021]

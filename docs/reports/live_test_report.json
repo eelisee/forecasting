@@ -1,0 +1,117 @@
+{
+ "created": "2026-11-20T23:11:58+00:00",
+ "profile": "livetest",
+ "config_hash": "c53d9840490b",
+ "cap_usd": 0.25,
+ "target_ids": [
+  2350348863
+ ],
+ "requests": 594,
+ "paid_requests": 592,
+ "spent_usd": 0.0592,
+ "cost_reported_by_api": 592,
+ "downloaded_MB": 156.2,
+ "first_request": "2026-11-20T23:05:23+00:00",
+ "last_request": "2026-11-20T23:11:59+00:00",
+ "duplicate_paid_requests": 0,
+ "by_stage": [
+  {
+   "stage": "probe",
+   "requests": 36,
+   "cost_usd": 0.0035,
+   "MB": 6.966892,
+   "seconds": 10.227
+  },
+  {
+   "stage": "targets",
+   "requests": 1,
+   "cost_usd": 0.0001,
+   "MB": 0.004605,
+   "seconds": 0.14
+  },
+  {
+   "stage": "citers",
+   "requests": 1,
+   "cost_usd": 0.0001,
+   "MB": 0.00087,
+   "seconds": 0.196
+  },
+  {
+   "stage": "author_histories",
+   "requests": 1,
+   "cost_usd": 0.0001,
+   "MB": 0.35298799999999997,
+   "seconds": 0.271
+  },
+  {
+   "stage": "sizes",
+   "requests": 44,
+   "cost_usd": 0.0044,
+   "MB": 0.647635,
+   "seconds": 12.011000000000001
+  },
+  {
+   "stage": "atlas_text",
+   "requests": 510,
+   "cost_usd": 0.051000000000000004,
+   "MB": 148.22325,
+   "seconds": 250.939
+  },
+  {
+   "stage": "alphafold_lookup",
+   "requests": 1,
+   "cost_usd": 0.0,
+   "MB": 0.00062,
+   "seconds": 0.45
+  }
+ ],
+ "normalized_rows": {
+  "atlas_text": 37500,
+  "author_works": 66,
+  "citer_authors": 0,
+  "citer_topics": 0,
+  "citers": 0,
+  "cites": 0,
+  "ref_meta": 0,
+  "subfield_year": 5750,
+  "subfields": 252,
+  "target_authors": 1,
+  "target_refs": 0,
+  "target_text": 1,
+  "targets": 1
+ },
+ "targets": [
+  {
+   "paper_id": 2350348863,
+   "doi": null,
+   "title": "Global Convergence of a New Spectral PRP Conjugate Gradient Method",
+   "pub_year": 2013,
+   "type": "article",
+   "subfield_id": 2612,
+   "field_id": 26,
+   "cited_by_count": 0,
+   "n_refs": 0,
+   "n_authors": 1,
+   "has_abstract": true
+  }
+ ],
+ "references_resolved": "0 of 0",
+ "rerun_live_requests": 0,
+ "offline_rebuild": {
+  "rows": 2008,
+  "papers": 1,
+  "seconds": 10.2
+ },
+ "verify": "all tables and the cache ok",
+ "alphafold": {
+  "id": "https://openalex.org/W3177828909",
+  "doi": "https://doi.org/10.1038/s41586-021-03819-2",
+  "title": "Highly accurate protein structure prediction with AlphaFold",
+  "type": "article",
+  "year": 2021,
+  "subfield": "Molecular Biology",
+  "field": "Biochemistry, Genetics and Molecular Biology",
+  "field_id": 13,
+  "in_origin_scope": false
+ }
+}

@@ -1,0 +1,671 @@
+{
+  "source": "data/dryrun",
+  "development_origins": [
+    2012,
+    2018
+  ],
+  "bootstrap_replicates": 1000,
+  "counts": {
+    "papers": 320,
+    "citation_links": 8441,
+    "eligible": 6922,
+    "self_citations": 1370,
+    "other_ineligible": 149,
+    "pairs_rows": 614126,
+    "contact_all_subfields": 683,
+    "confirmed_all_subfields": 459,
+    "contact_own_subfield": 219,
+    "confirmed_own_subfield": 196,
+    "contact_cross": 464,
+    "confirmed_cross": 263,
+    "contact_reasons": {
+      "in a 1-year label": 262,
+      "sealed (2023 or later)": 176,
+      "in the publication year": 15,
+      "after the age cap": 11
+    },
+    "confirmed_reasons": {
+      "in a 1-year label": 140,
+      "sealed (2023 or later)": 112,
+      "in the publication year": 5,
+      "after the age cap": 6
+    },
+    "labelled_rows_C_h1": 491420,
+    "labelled_rows_A_h1": 491802
+  },
+  "example": {
+    "paper": "W2060660577",
+    "title": "Fuzzy Monte Carlo Simulation using point-cloud-based probability\u2013possibility transformation",
+    "pub_date": "2013-04-19",
+    "origin_subfield": "Statistics and Probability",
+    "origin_field": "Mathematics",
+    "cited_by_count": 37,
+    "n_refs": 36,
+    "weight": 1725.7500000000002,
+    "citation_links": 32,
+    "self_citations": 5,
+    "eligible": 27,
+    "last_origin": 2020,
+    "events": [
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Electrical and Electronic Engineering",
+        "contact_date": "2026-08-10",
+        "contact_year": 2026,
+        "first_citer_id": 7202075173,
+        "confirmed_date": null,
+        "confirmed_year": null,
+        "confirming_citer_id": null
+      },
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Industrial and Manufacturing Engineering",
+        "contact_date": "2018-02-09",
+        "contact_year": 2018,
+        "first_citer_id": 2789771160,
+        "confirmed_date": "2018-11-25",
+        "confirmed_year": 2018,
+        "confirming_citer_id": 2902804895
+      },
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Mechanical Engineering",
+        "contact_date": "2017-09-12",
+        "contact_year": 2017,
+        "first_citer_id": 2755194724,
+        "confirmed_date": "2017-09-12",
+        "confirmed_year": 2017,
+        "confirming_citer_id": 2755194724
+      },
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Polymers and Plastics",
+        "contact_date": "2017-01-01",
+        "contact_year": 2017,
+        "first_citer_id": 2606009609,
+        "confirmed_date": null,
+        "confirmed_year": null,
+        "confirming_citer_id": null
+      },
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Management Science and Operations Research",
+        "contact_date": "2017-11-23",
+        "contact_year": 2017,
+        "first_citer_id": 2769870394,
+        "confirmed_date": "2018-08-02",
+        "confirmed_year": 2018,
+        "confirming_citer_id": 2886465927
+      },
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Cardiology and Cardiovascular Medicine",
+        "contact_date": "2019-12-20",
+        "contact_year": 2019,
+        "first_citer_id": 2995705713,
+        "confirmed_date": null,
+        "confirmed_year": null,
+        "confirming_citer_id": null
+      },
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Civil and Structural Engineering",
+        "contact_date": "2023-09-27",
+        "contact_year": 2023,
+        "first_citer_id": 4387108220,
+        "confirmed_date": null,
+        "confirmed_year": null,
+        "confirming_citer_id": null
+      },
+      {
+        "paper_id": 2060660577,
+        "subfield_id": "Management of Technology and Innovation",
+        "contact_date": "2016-03-23",
+        "contact_year": 2016,
+        "first_citer_id": 2303236922,
+        "confirmed_date": null,
+        "confirmed_year": null,
+        "confirming_citer_id": null
+      }
+    ],
+    "riskset": [
+      {
+        "origin_year": 2013,
+        "age_months": 8,
+        "rC": 251,
+        "eC": 0,
+        "rA": 251,
+        "eA": 0,
+        "sealed": false
+      },
+      {
+        "origin_year": 2014,
+        "age_months": 20,
+        "rC": 251,
+        "eC": 0,
+        "rA": 251,
+        "eA": 0,
+        "sealed": false
+      },
+      {
+        "origin_year": 2015,
+        "age_months": 32,
+        "rC": 251,
+        "eC": 1,
+        "rA": 251,
+        "eA": 0,
+        "sealed": false
+      },
+      {
+        "origin_year": 2016,
+        "age_months": 44,
+        "rC": 250,
+        "eC": 3,
+        "rA": 251,
+        "eA": 1,
+        "sealed": false
+      },
+      {
+        "origin_year": 2017,
+        "age_months": 56,
+        "rC": 247,
+        "eC": 1,
+        "rA": 250,
+        "eA": 2,
+        "sealed": false
+      },
+      {
+        "origin_year": 2018,
+        "age_months": 68,
+        "rC": 246,
+        "eC": 1,
+        "rA": 248,
+        "eA": 0,
+        "sealed": false
+      },
+      {
+        "origin_year": 2019,
+        "age_months": 80,
+        "rC": 245,
+        "eC": 0,
+        "rA": 248,
+        "eA": 0,
+        "sealed": false
+      },
+      {
+        "origin_year": 2020,
+        "age_months": 92,
+        "rC": 245,
+        "eC": 0,
+        "rA": 248,
+        "eA": 0,
+        "sealed": false
+      }
+    ],
+    "origin": 2016,
+    "features": [
+      {
+        "name": "Management Science and Operations Research",
+        "ctl_distance": 2,
+        "team_any_subfield": 1.0,
+        "ref_share_subfield": 0.05555555555555555,
+        "step_soft_exposure": 0.02889999933540821,
+        "lex_rank": 0.9920318725099602,
+        "y_C_h1": 1
+      },
+      {
+        "name": "Mechanical Engineering",
+        "ctl_distance": 1,
+        "team_any_subfield": 1.0,
+        "ref_share_subfield": 0.05555555555555555,
+        "step_soft_exposure": 0.0,
+        "lex_rank": 0.8406374501992032,
+        "y_C_h1": 1
+      },
+      {
+        "name": "Polymers and Plastics",
+        "ctl_distance": 1,
+        "team_any_subfield": 0.0,
+        "ref_share_subfield": 0.0,
+        "step_soft_exposure": 0.0,
+        "lex_rank": 0.2868525896414343,
+        "y_C_h1": 1
+      },
+      {
+        "name": "Electrical and Electronic Engineering",
+        "ctl_distance": 1,
+        "team_any_subfield": 0.0,
+        "ref_share_subfield": 0.0,
+        "step_soft_exposure": 0.0,
+        "lex_rank": 0.8884462151394422,
+        "y_C_h1": 0
+      },
+      {
+        "name": "Industrial and Manufacturing Engineering",
+        "ctl_distance": 1,
+        "team_any_subfield": 1.0,
+        "ref_share_subfield": 0.0,
+        "step_soft_exposure": 0.0,
+        "lex_rank": 0.649402390438247,
+        "y_C_h1": 0
+      },
+      {
+        "name": "Civil and Structural Engineering",
+        "ctl_distance": 1,
+        "team_any_subfield": 0.0,
+        "ref_share_subfield": 0.0,
+        "step_soft_exposure": 0.0,
+        "lex_rank": 0.3665338645418327,
+        "y_C_h1": 0
+      },
+      {
+        "name": "Cardiology and Cardiovascular Medicine",
+        "ctl_distance": 2,
+        "team_any_subfield": 0.0,
+        "ref_share_subfield": 0.0,
+        "step_soft_exposure": 0.0,
+        "lex_rank": 0.199203187250996,
+        "y_C_h1": 0
+      },
+      {
+        "name": "Architecture",
+        "ctl_distance": 1,
+        "team_any_subfield": 0.0,
+        "ref_share_subfield": 0.0,
+        "step_soft_exposure": 0.0,
+        "lex_rank": 0.10756972111553785,
+        "y_C_h1": 0
+      }
+    ],
+    "rows_at_origin": 251,
+    "pop_cites_at_origin": 1,
+    "subfields_reached_at_origin": 1.0,
+    "team_prior_works": 59
+  },
+  "relationships": {
+    "C": {
+      "rows": 280818,
+      "events": 140,
+      "papers_with_event": 90,
+      "overall_per_10k": [
+        2.9946125506963472,
+        2.2578672238987187,
+        3.869969463935678
+      ],
+      "indicators": {
+        "team has published in $g$": {
+          "channel": "Social",
+          "weighted_share_of_rows": 0.04418540775676633,
+          "rows_yes": 11938,
+          "events_yes": 87,
+          "events_no": 53,
+          "rate_yes_per_10k": [
+            43.54728543200315,
+            30.36949813792497,
+            62.57849609494271
+          ],
+          "rate_no_per_10k": [
+            1.119943131094812,
+            0.7144152973442105,
+            1.601257596836253
+          ]
+        },
+        "team has published in $g$'s field": {
+          "channel": "Social",
+          "weighted_share_of_rows": 0.2452424137038452,
+          "rows_yes": 67337,
+          "events_yes": 115,
+          "events_no": 25,
+          "rate_yes_per_10k": [
+            10.431395010391105,
+            7.603259532467747,
+            14.223358179875715
+          ],
+          "rate_no_per_10k": [
+            0.5781883719662965,
+            0.33590447864863104,
+            0.8969936917848205
+          ]
+        },
+        "paper cites work from $g$": {
+          "channel": "Citation",
+          "weighted_share_of_rows": 0.0071699925342014765,
+          "rows_yes": 2567,
+          "events_yes": 72,
+          "events_no": 68,
+          "rate_yes_per_10k": [
+            226.5696027071359,
+            168.4685067898582,
+            290.5402724352326
+          ],
+          "rate_no_per_10k": [
+            1.3800048150301159,
+            0.8969149239419942,
+            1.9487308123361853
+          ]
+        },
+        "earlier citation from $g$'s field": {
+          "channel": "Citation",
+          "weighted_share_of_rows": 0.017481246706316983,
+          "rows_yes": 7344,
+          "events_yes": 50,
+          "events_no": 90,
+          "rate_yes_per_10k": [
+            58.13537343649478,
+            39.53037887432296,
+            80.06138806249182
+          ],
+          "rate_no_per_10k": [
+            2.0135328090758335,
+            1.5150011329941504,
+            2.6262960710452807
+          ]
+        },
+        "earlier citer partly in $g$ (soft exposure)": {
+          "channel": "Citation",
+          "weighted_share_of_rows": 0.0025889991177379694,
+          "rows_yes": 1096,
+          "events_yes": 48,
+          "events_no": 92,
+          "rate_yes_per_10k": [
+            413.67343181909774,
+            292.5691720078403,
+            555.8246218426638
+          ],
+          "rate_no_per_10k": [
+            1.9286055587751987,
+            1.410107956604216,
+            2.5392222143131953
+          ]
+        },
+        "$g$ among the 10% lexically closest": {
+          "channel": "Semantic",
+          "weighted_share_of_rows": 0.09097411475810943,
+          "rows_yes": 26132,
+          "events_yes": 69,
+          "events_no": 71,
+          "rate_yes_per_10k": [
+            17.673267493403298,
+            12.866167418183975,
+            23.31958442077151
+          ],
+          "rate_no_per_10k": [
+            1.5255920740163356,
+            1.056598529119754,
+            2.088986824146458
+          ]
+        }
+      }
+    },
+    "A": {
+      "rows": 280963,
+      "events": 79,
+      "papers_with_event": 53,
+      "overall_per_10k": [
+        1.5822185422651975,
+        1.1232350999000875,
+        2.106712947011946
+      ],
+      "indicators": {
+        "team has published in $g$": {
+          "channel": "Social",
+          "weighted_share_of_rows": 0.04429594741002592,
+          "rows_yes": 11998,
+          "events_yes": 61,
+          "events_no": 18,
+          "rate_yes_per_10k": [
+            26.552108682360924,
+            17.03260476432575,
+            38.67820628057682
+          ],
+          "rate_no_per_10k": [
+            0.42488857439245414,
+            0.20923277095518344,
+            0.6711938358229089
+          ]
+        },
+        "team has published in $g$'s field": {
+          "channel": "Social",
+          "weighted_share_of_rows": 0.24539985403363343,
+          "rows_yes": 67440,
+          "events_yes": 72,
+          "events_no": 7,
+          "rate_yes_per_10k": [
+            5.875616494299365,
+            4.036248295792235,
+            8.148804307028085
+          ],
+          "rate_no_per_10k": [
+            0.1859834151327868,
+            0.058584055244456694,
+            0.35501315579128706
+          ]
+        },
+        "paper cites work from $g$": {
+          "channel": "Citation",
+          "weighted_share_of_rows": 0.007281975814683458,
+          "rows_yes": 2629,
+          "events_yes": 60,
+          "events_no": 19,
+          "rate_yes_per_10k": [
+            165.521162939755,
+            116.38735974616307,
+            225.15554307196157
+          ],
+          "rate_no_per_10k": [
+            0.3796621273487261,
+            0.1522835468146524,
+            0.662845171652124
+          ]
+        },
+        "earlier citation from $g$'s field": {
+          "channel": "Citation",
+          "weighted_share_of_rows": 0.017757125590461297,
+          "rows_yes": 7489,
+          "events_yes": 59,
+          "events_no": 20,
+          "rate_yes_per_10k": [
+            67.08725147005487,
+            49.889807969291724,
+            85.4126413830977
+          ],
+          "rate_no_per_10k": [
+            0.39800929340167795,
+            0.21836958416205776,
+            0.6209346482698039
+          ]
+        },
+        "earlier citer partly in $g$ (soft exposure)": {
+          "channel": "Citation",
+          "weighted_share_of_rows": 0.00286905955733185,
+          "rows_yes": 1241,
+          "events_yes": 62,
+          "events_no": 17,
+          "rate_yes_per_10k": [
+            441.3938647140765,
+            321.70495530550977,
+            565.7656133635677
+          ],
+          "rate_no_per_10k": [
+            0.3167420078444485,
+            0.1501797991436728,
+            0.524608781216546
+          ]
+        },
+        "$g$ among the 10% lexically closest": {
+          "channel": "Semantic",
+          "weighted_share_of_rows": 0.09111433494645638,
+          "rows_yes": 26217,
+          "events_yes": 53,
+          "events_no": 26,
+          "rate_yes_per_10k": [
+            11.6792085362379,
+            7.867273343951847,
+            16.041878942706873
+          ],
+          "rate_no_per_10k": [
+            0.5700114367568822,
+            0.28248148646497545,
+            0.9439940211259461
+          ]
+        }
+      }
+    }
+  },
+  "overlap": {
+    "rows": 280818,
+    "spearman": {
+      "team_share_subfield~team_share_field": 0.39216805868334326,
+      "team_share_subfield~ref_share_subfield": 0.26229337538764014,
+      "team_share_subfield~ref_share_field": 0.23858363954148434,
+      "team_share_subfield~step_soft_exposure": 0.17094549040146598,
+      "team_share_subfield~step_log_cites_field": 0.12684645051281143,
+      "team_share_subfield~lex_similarity": 0.12954267659667604,
+      "team_share_subfield~exp_log_n": 0.11962556878843573,
+      "team_share_subfield~pop_log_cites": -0.00019760912585594268,
+      "team_share_field~ref_share_subfield": 0.15207627189682799,
+      "team_share_field~ref_share_field": 0.4959405291736988,
+      "team_share_field~step_soft_exposure": 0.09747262163325701,
+      "team_share_field~step_log_cites_field": 0.2765642676160465,
+      "team_share_field~lex_similarity": 0.19859131138396313,
+      "team_share_field~exp_log_n": 0.053060145679621765,
+      "team_share_field~pop_log_cites": -0.009093031232391333,
+      "ref_share_subfield~ref_share_field": 0.30097337641894584,
+      "ref_share_subfield~step_soft_exposure": 0.2598561383157675,
+      "ref_share_subfield~step_log_cites_field": 0.11655377766019566,
+      "ref_share_subfield~lex_similarity": 0.09908458046897094,
+      "ref_share_subfield~exp_log_n": 0.044608609790173066,
+      "ref_share_subfield~pop_log_cites": -0.009391522454169127,
+      "ref_share_field~step_soft_exposure": 0.14848775688484014,
+      "ref_share_field~step_log_cites_field": 0.44811918949003016,
+      "ref_share_field~lex_similarity": 0.20972626270600397,
+      "ref_share_field~exp_log_n": -0.005039734058174911,
+      "ref_share_field~pop_log_cites": -0.028620562457586377,
+      "step_soft_exposure~step_log_cites_field": 0.2469112622146564,
+      "step_soft_exposure~lex_similarity": 0.06227804021709511,
+      "step_soft_exposure~exp_log_n": 0.028749565356725824,
+      "step_soft_exposure~pop_log_cites": 0.07176158027567765,
+      "step_log_cites_field~lex_similarity": 0.11405340956491195,
+      "step_log_cites_field~exp_log_n": -0.01732732948448586,
+      "step_log_cites_field~pop_log_cites": 0.16925833543485788,
+      "lex_similarity~exp_log_n": -0.010995233551388893,
+      "lex_similarity~pop_log_cites": 0.07526539981734895,
+      "exp_log_n~pop_log_cites": -0.001035343524485131
+    },
+    "combinations": [
+      {
+        "combo": "Social + Citation + Semantic",
+        "events": 41,
+        "share_events": 0.3235069871393085,
+        "share_rows": 0.0029998410910188687
+      },
+      {
+        "combo": "Social + Citation",
+        "events": 28,
+        "share_events": 0.1885861577168083,
+        "share_rows": 0.0016847308276815916
+      },
+      {
+        "combo": "none of the three",
+        "events": 27,
+        "share_events": 0.16800650101885892,
+        "share_rows": 0.8750537609655756
+      },
+      {
+        "combo": "Semantic",
+        "events": 11,
+        "share_events": 0.08544596701796417,
+        "share_rows": 0.07668353334313731
+      },
+      {
+        "combo": "Social",
+        "events": 10,
+        "share_events": 0.06992881778635641,
+        "share_rows": 0.03011888880651826
+      },
+      {
+        "combo": "Citation + Semantic",
+        "events": 9,
+        "share_events": 0.06743106933205305,
+        "share_rows": 0.0019087932924056416
+      },
+      {
+        "combo": "Social + Semantic",
+        "events": 8,
+        "share_events": 0.060516773484148384,
+        "share_rows": 0.009381947031547601
+      },
+      {
+        "combo": "Citation",
+        "events": 6,
+        "share_events": 0.03657772650450232,
+        "share_rows": 0.0021685046421151396
+      }
+    ]
+  },
+  "coverage": {
+    "rows": 280818,
+    "features": {
+      "team_log_prior_works": {
+        "empty": 0.0,
+        "zero": 0.04551346423662301,
+        "median_positive": 4.543294782270004
+      },
+      "team_share_subfield": {
+        "empty": 0.04551346423662301,
+        "zero": 0.9119750158465626,
+        "median_positive": 0.011516314779270634
+      },
+      "team_share_field": {
+        "empty": 0.04551346423662301,
+        "zero": 0.7146977757836036,
+        "median_positive": 0.03187250996015936
+      },
+      "team_any_subfield": {
+        "empty": 0.0,
+        "zero": 0.9574884800831855,
+        "median_positive": null
+      },
+      "ref_share_subfield": {
+        "empty": 0.15273593573061556,
+        "zero": 0.8381229123489236,
+        "median_positive": 0.05
+      },
+      "ref_share_field": {
+        "empty": 0.15273593573061556,
+        "zero": 0.7557492753313534,
+        "median_positive": 0.14285714285714285
+      },
+      "step_log_cites_field": {
+        "empty": 0.0,
+        "zero": 0.9738478302672906,
+        "median_positive": 1.0986122886681098
+      },
+      "step_soft_exposure": {
+        "empty": 0.0,
+        "zero": 0.9960971162817198,
+        "median_positive": 0.035100001841783524
+      },
+      "lex_similarity": {
+        "empty": 0.007976696650499613,
+        "zero": 0.1481528961818687,
+        "median_positive": 0.023227220024170766
+      },
+      "lex_rank": {
+        "empty": 0.007976696650499613,
+        "zero": 0.0,
+        "median_positive": null
+      },
+      "exp_log_n": {
+        "empty": 0.0,
+        "zero": 0.007976696650499613,
+        "median_positive": 9.565914710470881
+      },
+      "pop_log_cites": {
+        "empty": 0.0,
+        "zero": 0.4960686280793966,
+        "median_positive": 1.3862943611198906
+      }
+    }
+  }
+}

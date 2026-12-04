@@ -1,0 +1,63 @@
+\section{Datengrundlage und Forschungsdesign}\label{sec:daten}
+\paragraph{Stichprobe.} Grundlage ist OpenAlex, eine offene bibliografische Datenbank. Die Herkunftsstichprobe (Szenario S1)
+umfasst Zeitschriftenartikel, deren Hauptthema in der Mathematik oder in Physik und Astronomie liegt, mit Erscheinungsjahren
+2004--2024. Je Feld und Jahr wurden genau 1.000 Artikel zufällig gezogen, insgesamt 42.000. Die Ziehung ist nach
+Zitationshäufigkeit geschichtet: 10\,\% aus nie zitierten Arbeiten, 20\,\% mit 1--4, 30\,\% mit 5--19 und 40\,\% mit
+mindestens 20 Zitationen. Gut zitierte Arbeiten sind damit bewusst überrepräsentiert, damit genügend Diffusionsereignisse
+vorkommen. Jede Arbeit erhält ein Gewicht (Kehrwert ihrer Auswahlwahrscheinlichkeit), mit dem alle Bewertungen auf die
+Grundgesamtheit zurückgerechnet werden. Die 320 Arbeiten eines früheren Probelaufs sind ausgeschlossen; 67 davon wären
+erneut gezogen worden und wurden übersprungen.
+
+\paragraph{Erhebung.} Für jede Arbeit wurden folgende Daten erhoben:
+\begin{itemize}
+  \item die Metadaten mit Abstract, Referenzliste und Autoren;
+  \item alle zitierenden Werke mit ihren Themen und Autoren;
+  \item die Metadaten der zitierten Literatur;
+  \item die früheren Werke der ersten fünf und des letzten Autors.
+\end{itemize}
+Hinzu kommen die Größe jeder Subdisziplin je Jahr und 150 Beispieltexte je Subdisziplin für die Textmerkmale. Die Erhebung
+umfasste 153.846 Abfragen für 15,38 USD (21.--22.~November 2026). Keine Abfrage wurde doppelt bezahlt, und alle Antworten
+sind lokal gespeichert. Tabelle~\ref{tab:daten} zeigt Umfang und Vollständigkeit.
+
+\begin{table}[ht]\centering\small
+\caption{Erhobene Daten (Anteile ungewichtet, also für die geschichtete Stichprobe)}\label{tab:daten}
+\begin{tabular}{lrr}\toprule
+ & Mathematik & Physik \\\midrule
+Zielarbeiten & 21.000 & 21.000 \\
+mit Abstract & 62,9\,\% & 74,0\,\% \\
+mit Referenzliste & 87,8\,\% & 87,0\,\% \\
+mit Autorenangaben & 97,6\,\% & 97,4\,\% \\
+Autoren (Median) & 2 & 3 \\
+mehr als 50 Autoren & 0,01\,\% & 0,93\,\% \\
+Referenzen (Median) & 20 & 28 \\\bottomrule
+\end{tabular}\par\smallskip
+\parbox{0.8\textwidth}{\footnotesize Gesamt: 988.075 zitierende Werke, 1.171.881 Zitationsbeziehungen, 1.250.235 Referenzen,
+12,5 Mio.\ frühere Werke der Autoren, 37.500 Beispieltexte für 250 Subdisziplinen.}\end{table}
+
+\paragraph{Datenqualität.} Vor der Erhebung prüfte ein Coverage-Audit die Abstract-Abdeckung je Feld und Jahr an
+Zufallsstichproben von je 200 Artikeln. Sie liegt in der Mathematik zwischen 55 und 77\,\%, in der Physik zwischen 56,5 und
+86,5\,\%; frühe Jahre sind schwächer abgedeckt. Vorab festgelegt war: Ein Feld-Jahr wird nur ausgeschlossen, wenn das
+gesamte 95-\%-Intervall unter 50\,\% liegt. Das traf auf kein Feld-Jahr zu. Bei vier Feld-Jahren berührt das Intervall die
+Grenze; sie bleiben enthalten (Mathematik 2004, 2007, 2019; Physik 2007).
+
+\paragraph{Was vorhergesagt wird.} Eine Beobachtung ist ein Tripel aus Arbeit, Ziel-Subdisziplin und Ursprungsjahr.
+\begin{itemize}
+  \item \textbf{Ursprungsjahre:} Prognosen werden jährlich ab 2012 erstellt, solange die Arbeit höchstens acht Jahre alt ist.
+  \item \textbf{Ziele:} Infrage kommen die übrigen 251 Subdisziplinen. Die eigene Subdisziplin ist ausgeschlossen, weil
+        es um das Verlassen des Ursprungsgebiets geht. Eine bereits erreichte Subdisziplin scheidet aus der Risikomenge aus.
+  \item \textbf{Kontakt}, das erste primäre Outcome: die erste zulässige Zitation durch ein Werk, das die Ziel-Subdisziplin
+        mit einer Konfidenz von mindestens 0,9 unter seinen Themen führt.
+  \item \textbf{Bestätigte Ankunft}, das zweite primäre Outcome: der Zeitpunkt, zu dem zwei Werke ohne gemeinsame Autoren
+        mit der Ziel-Subdisziplin als Hauptthema zitieren.
+  \item \textbf{Zulässige Zitationen:} Artikel, Reviews oder Preprints, die nach der Arbeit erschienen sind. Selbstzitationen
+        zählen nie als Ereignis, gehen aber als Merkmal ein.
+  \item \textbf{Horizonte:} Vorgesehen sind 1, 3 und 5 Jahre.
+\end{itemize}
+
+\paragraph{Zeitliche Trennung.} Bewertet wird auf den Entwicklungs-Testjahren 2015--2018.
+\begin{itemize}
+  \item Die Jahre 2019--2021 sind als Bestätigungsjahre reserviert und bis zum Einfrieren des Modells technisch gesperrt.
+  \item Outcomes, die Zitationen ab 2023 benötigen, sind versiegelt.
+  \item Daraus folgt: Der 5-Jahres-Horizont ist auf den Entwicklungsjahren nicht auswertbar. Das Training bräuchte
+        Ursprungsjahre bis 2011, das erste Ursprungsjahr ist aber 2012.
+\end{itemize}

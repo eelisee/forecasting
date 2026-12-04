@@ -1,0 +1,183 @@
+\section{Zentrale Ergebnisse}\label{sec:ergebnisse}
+\subsection{Überblick}
+Alle Evaluationsläufe sind abgeschlossen (22.~November 2026, 22:41 UTC). Tabelle~\ref{tab:laeufe} zeigt, was jeweils
+bewertet wurde.
+\begin{itemize}
+  \item \textbf{Ex ante} bedeutet: nur Merkmale, die bei Veröffentlichung der Arbeit feststehen (Abschnitt~\ref{sec:modell}).
+  \item Für $h=3$ entfällt das Testjahr 2015. Das Training bräuchte Ursprungsjahre bis 2011, das erste ist 2012.
+  \item Für $h=5$ ist kein Testjahr auswertbar; die Läufe erzeugen keine Prognosen.
+\end{itemize}
+Alle Werte beziehen sich auf die kalibrierten Prognosen und auf alle Beobachtungen (\texttt{pooled.csv}). Sie sind mit den
+Stichprobengewichten auf die Grundgesamtheit zurückgerechnet. Intervalle sind 95-\%-Bootstrap-Intervalle über Arbeiten.
+
+\begin{table}[h]\centering\small
+\caption{Abgeschlossene Evaluationsläufe. Paare = Beobachtungen aus Arbeit, Zielgebiet und Testjahr.}\label{tab:laeufe}
+\begin{tabular}{llcllrrr}\toprule
+Lauf & Outcome & $h$ & Merkmale & Testjahre & Arbeiten & Paare & Ereignisse\\\midrule
+C1 & Kontakt & 1 & alle & 2015--2018 & 22\,158 & 16\,182\,403 & 7\,943\\
+C3 & Kontakt & 3 & alle & 2016--2018 & 20\,149 & 12\,133\,878 & 18\,281\\
+A1 & Bestätigte Ankunft & 1 & alle & 2015--2018 & 22\,158 & 16\,198\,001 & 4\,477\\
+A3 & Bestätigte Ankunft & 3 & alle & 2016--2018 & 20\,149 & 12\,145\,819 & 10\,949\\
+C1 ex ante & Kontakt & 1 & ex ante & 2015--2018 & 22\,158 & 16\,182\,403 & 7\,943\\
+A1 ex ante & Bestätigte Ankunft & 1 & ex ante & 2015--2018 & 22\,158 & 16\,198\,001 & 4\,477\\\bottomrule
+\end{tabular}\end{table}
+
+\begin{table}[h]\centering\small
+\caption{Skill gegenüber der Klimatologie B0 (kalibriert, alle Beobachtungen) mit 95-\%-Intervall. In den
+Ex-ante-Läufen sind B1 und M2 nicht enthalten, weil sie Information nach der Veröffentlichung verwenden.}\label{tab:haupt}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccc}\toprule
+Lauf & B1 Gravitation & M1 Basis (ohne Kanäle) & M1 alle drei Kanäle & M2 Gradient Boosting\\\midrule
+C1 Kontakt, $h=1$ & 0,027 [0,019; 0,036] & 0,120 [0,112; 0,131] & \textbf{0,278} [0,268; 0,286] & 0,313 [0,304; 0,321]\\
+C3 Kontakt, $h=3$ & 0,021 [0,012; 0,029] & 0,127 [0,116; 0,137] & \textbf{0,285} [0,274; 0,294] & 0,324 [0,314; 0,334]\\
+A1 Ankunft, $h=1$ & 0,065 [0,054; 0,079] & 0,177 [0,164; 0,191] & \textbf{0,499} [0,491; 0,508] & 0,530 [0,522; 0,539]\\
+A3 Ankunft, $h=3$ & 0,060 [0,048; 0,074] & 0,175 [0,163; 0,189] & \textbf{0,495} [0,484; 0,506] & 0,520 [0,509; 0,530]\\\midrule
+C1 ex ante & -- & 0,077 [0,071; 0,083] & \textbf{0,213} [0,207; 0,221] & --\\
+A1 ex ante & -- & 0,095 [0,087; 0,103] & \textbf{0,280} [0,268; 0,290] & --\\\bottomrule
+\end{tabular}}\end{table}
+
+\subsection{Kontakt}
+Das vollständige M1 senkt den Prognosefehler für den ersten Kontakt gegenüber der Klimatologie um 27,8\,\% ($h=1$) und
+28,5\,\% ($h=3$). Gegenüber dem Gravitationsmodell sind es 25,8\,\% [25,0; 26,6] und 27,0\,\% [26,2; 27,9]. Das
+Basismodell ohne Kanäle erreicht 12,0\,\% bzw.\ 12,7\,\%. Für den Kontakt ist RQ1 damit bei beiden Horizonten klar mit Ja
+zu beantworten. M2 liegt 3,5 ($h=1$) bzw.\ 3,9 ($h=3$) Prozentpunkte über M1, und die Intervalle überschneiden sich
+nicht. Ein Teil der Information steckt also in Nichtlinearitäten oder Wechselwirkungen, die das additive M1 nicht
+abbildet.
+
+Tabelle~\ref{tab:subsets} zeigt alle acht Varianten von M1. Bei beiden Kontakt-Läufen ist jede Kombination aus zwei Kanälen
+besser als jeder einzelne Kanal, und alle drei zusammen sind am besten.
+
+\begin{table}[h]\centering\small
+\caption{Skill der acht M1-Varianten gegenüber B0 (kalibriert, Punktschätzer; Intervalle in \texttt{pooled.csv} der
+Läufe, Breite etwa $\pm$0,01).}\label{tab:subsets}
+\begin{tabular}{lcccccc}\toprule
+M1-Variante & C1 & C3 & A1 & A3 & C1 ex ante & A1 ex ante\\\midrule
+Basis & 0,120 & 0,127 & 0,177 & 0,175 & 0,077 & 0,095\\
++ semantisch & 0,193 & 0,203 & 0,274 & 0,281 & 0,147 & 0,187\\
++ sozial & 0,221 & 0,224 & 0,326 & 0,324 & 0,164 & 0,214\\
++ Zitation & 0,226 & 0,232 & 0,477 & 0,458 & 0,155 & 0,212\\
++ sozial + semantisch & 0,250 & 0,257 & 0,360 & 0,365 & 0,194 & 0,250\\
++ Zitation + semantisch & 0,258 & 0,267 & 0,490 & 0,481 & 0,191 & 0,255\\
++ sozial + Zitation & 0,258 & 0,262 & 0,490 & 0,480 & 0,191 & 0,255\\
+alle drei Kanäle & 0,278 & 0,285 & 0,499 & 0,495 & 0,213 & 0,280\\\bottomrule
+\end{tabular}\end{table}
+
+\subsection{Bestätigte Ankunft}
+Für die bestätigte Ankunft (zwei zitierende Werke ohne gemeinsame Autoren) erreicht M1 einen Skill von 0,499 ($h=1$) und
+0,495 ($h=3$), M2 von 0,530 und 0,520. Das sind fast doppelt so hohe Werte wie beim Kontakt. Auch die Klimatologie wird
+beim Ranking weit übertroffen: In 84--87\,\% der Arbeit-Jahre mit Ankunft liegt ein erreichtes Gebiet unter den drei
+höchsten Prognosen von M1, bei der Klimatologie in 27--30\,\% (A1).
+
+Dieser Wert ist aber nicht mit dem Kontakt vergleichbar. Eine bestätigte Ankunft verlangt zwei Zitationen aus dem
+Zielgebiet. Sobald die erste vorliegt, sehen die akkumulierten Zitationsmerkmale bereits die Hälfte des Ereignisses
+(Abschnitt~\ref{sec:limits}). Genau dort entsteht der Unterschied: Der Zitationskanal allein erreicht 0,477, mehr als
+sozialer und semantischer Kanal zusammen (0,360). Die Ex-ante-Läufe zeigen, wie viel davon ohne diese Information übrig
+bleibt (Abschnitt~\ref{sec:exante}).
+
+\subsection{Nur Information bei Veröffentlichung (ex ante)}\label{sec:exante}
+Die Ex-ante-Läufe verwenden nur Merkmale, die bei Veröffentlichung feststehen: Team-Vorgeschichte, Referenzen und Text.
+Sie lassen bisherige Zitationen, Selbstzitationen und Zitationen aus dem Feld des Zielgebiets weg.
+\begin{itemize}
+  \item \textbf{Kontakt:} M1 erreicht ex ante 0,213 [0,207; 0,221] statt 0,278. Rund drei Viertel des Gewinns gegenüber
+        der Klimatologie sind also schon bei Veröffentlichung vorhersehbar.
+  \item \textbf{Bestätigte Ankunft:} M1 erreicht ex ante 0,280 [0,268; 0,290] statt 0,499. Gut die Hälfte des Gewinns ist
+        bei Veröffentlichung vorhersehbar. Der Rest stammt aus der bis zum Prognosezeitpunkt angelaufenen Diffusion.
+        Dieser Teil kann zum Teil die erste der beiden nötigen Zitationen enthalten.
+  \item In beiden Ex-ante-Läufen verbessert jeder Kanal die Prognose. Jede Kombination aus zwei Kanälen ist besser als
+        jeder einzelne, alle drei zusammen sind am besten.
+\end{itemize}
+Der Ex-ante-Skill der bestätigten Ankunft (0,280) ist eine vorsichtige Schätzung dessen, was sich an Ankünften ohne jede
+Überschneidung mit dem Ereignis \emph{vorhersagen} lässt. Er liegt etwas über dem Ex-ante-Wert für den Kontakt (0,213).
+
+\subsection{Beiträge der Kanäle}
+Tabelle~\ref{tab:ablation} zerlegt den Gewinn von M1 gegenüber seiner Basis für alle Läufe. Die Werte sind Anteile am
+Log-Score von M1 Basis, damit sie sich addieren. Der Shapley-Anteil mittelt über alle Reihenfolgen, in denen die Kanäle
+hinzugefügt werden können. \emph{Zuletzt hinzugefügt} misst, was ein Kanal zusätzlich zu den beiden anderen bringt.
+
+\begin{table}[h]\centering\small
+\caption{Kanalzerlegung von M1 (kalibriert): Verringerung des Log-Scores als Anteil am Log-Score von M1 Basis. Intervalle
+für alle Werte in \texttt{ablation.csv} der Läufe.}\label{tab:ablation}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccccc}\toprule
+& \multicolumn{3}{c}{Shapley-Anteil} & \multicolumn{3}{c}{zuletzt hinzugefügt} & alle drei\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Lauf & sozial & Zitation & semantisch & sozial & Zitation & semantisch & \\\midrule
+C1 Kontakt, $h=1$ & 0,063 & 0,070 & 0,046 & 0,023 & 0,032 & 0,022 & 0,179\\
+C3 Kontakt, $h=3$ & 0,060 & 0,071 & 0,051 & 0,021 & 0,033 & 0,027 & 0,182\\
+A1 Ankunft, $h=1$ & 0,084 & 0,255 & 0,053 & 0,011 & 0,169 & 0,012 & 0,392\\
+A3 Ankunft, $h=3$ & 0,087 & 0,239 & 0,062 & 0,017 & 0,158 & 0,018 & 0,388\\\midrule
+C1 ex ante & 0,055 & 0,048 & 0,045 & 0,024 & 0,021 & 0,025 & 0,148\\
+A1 ex ante & 0,073 & 0,074 & 0,058 & 0,028 & 0,032 & 0,028 & 0,204\\\bottomrule
+\end{tabular}}\end{table}
+
+Drei Befunde stechen heraus:
+\begin{itemize}
+  \item \textbf{Die Kanäle überlappen stark.} Beim Kontakt ($h=1$) bringt jeder Kanal allein 8--12\,\%, alle drei zusammen
+        aber nur 17,9\,\%. Die eindeutigen Beiträge (zuletzt hinzugefügt) summieren sich auf 7,7\,\%. Der Rest ist
+        Information, die mindestens zwei Kanäle gemeinsam tragen.
+  \item \textbf{Mit allen Merkmalen führt der Zitationskanal.} Bei der bestätigten Ankunft dominiert er: Shapley 0,255
+        [0,247; 0,261] gegenüber 0,084 (sozial) und 0,053 (semantisch).
+  \item \textbf{Ex ante sind die drei Kanäle etwa gleich stark.} Für den Kontakt liegen die Shapley-Anteile bei 0,055,
+        0,048 und 0,045, die Werte für \emph{zuletzt hinzugefügt} bei 0,021--0,025 mit überlappenden Intervallen. Für die
+        Ankunft sinkt der Zitationsanteil von 0,255 auf 0,074 [0,067; 0,079]. Der Vorsprung des Zitationskanals entsteht
+        also fast ganz aus den Zitationen nach der Veröffentlichung, nicht aus der Referenzliste.
+\end{itemize}
+
+\subsection{Stabilität über die Testjahre}
+Die Rangfolge der Hauptmodelle ist in jedem Testjahr und jedem Lauf gleich, soweit sie enthalten sind: B0 vor B1 vor
+M1 Basis vor M1 vor M2 (aufsteigend nach Skill). Tabelle~\ref{tab:jahre}
+zeigt die beiden Läufe mit $h=1$ (Punktschätzer aus \texttt{metrics.csv}). In den übrigen Läufen liegt der Skill von M1 je
+Testjahr zwischen
+\begin{itemize}
+  \item 0,275 und 0,294 (C3) sowie 0,489 und 0,502 (A3);
+  \item 0,206 und 0,218 (C1 ex ante) sowie 0,272 und 0,289 (A1 ex ante).
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\caption{Läufe mit $h=1$ je Testjahr (kalibriert): Skill gegenüber B0 desselben Jahres, Verhältnis beobachtete zu
+erwartete Ereignisse (O/E) und Top-3-Treffer von M1 (Anteil der Arbeit-Jahre mit Ereignis, bei denen ein erreichtes
+Gebiet unter den drei höchsten Prognosen liegt).}\label{tab:jahre}
+\resizebox{\textwidth}{!}{\begin{tabular}{l rcccc rcccc}\toprule
+& \multicolumn{5}{c}{Kontakt (C1)} & \multicolumn{5}{c}{Bestätigte Ankunft (A1)}\\\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+Jahr & Ereignisse & Skill M1 & Skill M2 & O/E M1 & Top-3 M1 & Ereignisse & Skill M1 & Skill M2 & O/E M1 & Top-3 M1\\\midrule
+2015 & 1\,701 & 0,292 & 0,320 & 1,015 & 0,549 & 996 & 0,501 & 0,533 & 1,058 & 0,845\\
+2016 & 1\,979 & 0,273 & 0,311 & 1,152 & 0,544 & 1\,080 & 0,499 & 0,527 & 1,052 & 0,839\\
+2017 & 2\,066 & 0,286 & 0,321 & 1,026 & 0,556 & 1\,170 & 0,499 & 0,527 & 1,087 & 0,842\\
+2018 & 2\,197 & 0,263 & 0,303 & 0,972 & 0,539 & 1\,231 & 0,499 & 0,535 & 0,964 & 0,873\\\bottomrule
+\end{tabular}}\end{table}
+
+\subsection{Kalibrierung}
+In C1 und A1 liegen die Kalibrierungssteigungen der kalibrierten Prognosen für alle Modelle zwischen 0,948 und 0,997
+(Idealwert 1). Für M1 und M2 liegt O/E dort zwischen 0,964 und 1,087. Die Ausnahme ist der Kontakt im Jahr 2016 mit 1,152
+bzw.\ 1,112 (Abschnitt~\ref{sec:muster}). Bei
+$h=3$ wird die Kalibrierung schlechter: 2017 und 2018 unterschätzen B0, M1 und M2 bei beiden Outcomes die Zahl der
+Ereignisse um 11--29\,\% (O/E zwischen 1,110 und 1,292), und die Steigungen sinken bis auf 0,916. Die isotone
+Kalibrierung verbessert vor allem M1 bei der bestätigten Ankunft (Skill 0,462 ohne und 0,499 mit Kalibrierung; A3: 0,469 und 0,495). Beim Kontakt
+und bei M2 ändert sie den Skill um höchstens 0,003.
+
+\subsection{Mathematik und Physik}
+Tabelle~\ref{tab:felder} trennt die Testarbeiten nach Ursprungsfeld. Die Schätzformel und der Bootstrap sind dieselben wie
+in \texttt{pooled.csv}. Jedes Feld wird gegen B0 auf denselben Arbeiten bewertet.
+
+\begin{table}[h]\centering\small
+\caption{Skill gegenüber B0 nach Ursprungsfeld (kalibriert): B1 / M1 alle Kanäle [95-\%-Intervall] / M2.}\label{tab:felder}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcc}\toprule
+Lauf & Mathematik & Physik\\\midrule
+C1 Kontakt, $h=1$ & 0,060 / 0,290 [0,276; 0,305] / 0,329 & 0,007 / 0,270 [0,261; 0,280] / 0,303\\
+C3 Kontakt, $h=3$ & 0,042 / 0,292 [0,275; 0,305] / 0,337 & 0,007 / 0,281 [0,268; 0,292] / 0,315\\
+A1 Ankunft, $h=1$ & 0,126 / 0,522 [0,508; 0,536] / 0,549 & 0,031 / 0,487 [0,476; 0,500] / 0,520\\
+A3 Ankunft, $h=3$ & 0,121 / 0,506 [0,487; 0,524] / 0,528 & 0,022 / 0,488 [0,479; 0,500] / 0,514\\\midrule
+C1 ex ante & -- / 0,210 [0,198; 0,223] / -- & -- / 0,215 [0,207; 0,224] / --\\
+A1 ex ante & -- / 0,272 [0,246; 0,291] / -- & -- / 0,284 [0,272; 0,297] / --\\\bottomrule
+\end{tabular}}\end{table}
+
+Mit allen Merkmalen erreichen B1, M1 Basis, M1 und M2 in der Mathematik einen höheren Skill als in der Physik. Ex ante verschwindet der
+Unterschied: Für das vollständige M1 liegt die Physik dann sogar leicht vorn, mit überlappenden Intervallen. Das
+Gravitationsmodell verbessert die Prognose in der Physik beim Kontakt nicht nachweisbar (0,007 [$-$0,006; 0,019] bei
+$h=1$). Ein formaler Test auf Unterschiede zwischen den Feldern wurde nicht durchgeführt.
+
+In der Stichprobe erzeugen Arbeiten aus der Mathematik 47\,\% mehr Kontakte als Arbeiten aus der Physik (4\,725 gegenüber
+3\,218 bei fast gleicher Zahl von Paaren). Das liegt aber an der Schichtung nach Zitationen. Mit den Stichprobengewichten
+sind die Raten fast gleich: Kontakt 0,032\,\% gegenüber 0,030\,\% je Paar, bestätigte Ankunft 0,016\,\% gegenüber 0,018\,\%.
+
+\subsection{Sensitivitätsanalyse (D10)}
+In jedem Lauf haben 0,40--0,56\,\% der Testbeobachtungen mindestens ein Merkmal außerhalb des Trainingsbereichs von M1
+(zum Beispiel C1: 66\,239 von 16\,182\,403). Ohne diese Beobachtungen (\texttt{pooled\_supported.csv}) ändert sich in keinem
+Lauf ein Skill um mehr als 0,002. Die Hauptergebnisse hängen also nicht an Beobachtungen außerhalb des gestützten Bereichs.

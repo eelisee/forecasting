@@ -1,0 +1,18 @@
+# Small end-to-end test: about 320 papers, designed to cost well under the free daily budget.
+profile: dryrun
+source:
+  spend_limit_usd: 0.50
+sample:
+  publication_years: [2012, 2019]
+  papers_per_field_year: 20
+  atlas_text_per_subfield: 20
+  atlas_text_years: [2008, 2019]
+  size_years: [2011, 2021]
+harvest:
+  stages: [subfields, targets, citers, refs, author_histories, sizes, atlas_text]
+  validate_cites_n: 5
+evaluation:
+  # Development origins only. 2019-2021 are confirmation origins (Part A, A4 and A7); the dry run of
+  # 17 Nov 2026 scored them by mistake, see the decisions log.
+  test_origins: [2016, 2017, 2018]
+  confirmation_origins: [2019, 2020, 2021]   # refused by the code without a G3 freeze record

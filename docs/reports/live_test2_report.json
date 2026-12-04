@@ -1,0 +1,124 @@
+{
+ "created": "2026-11-20T23:33:17+00:00",
+ "config_hash": "c077e8fe9507",
+ "cap_usd_cumulative": 0.25,
+ "test2_approved_at": "2026-11-20T23:32:47+00:00",
+ "added_papers": [
+  2088770862
+ ],
+ "test1": {
+  "requests": 594,
+  "cost_usd": 0.0592
+ },
+ "test2": {
+  "requests": 9,
+  "paid": 9,
+  "cost_usd": 0.0009,
+  "cost_reported_by_api": 9,
+  "MB": 4.09,
+  "first": "2026-11-20T23:32:47+00:00",
+  "last": "2026-11-20T23:32:51+00:00",
+  "by_stage": [
+   {
+    "stage": "targets",
+    "requests": 1,
+    "cost_usd": 0.0001,
+    "results": 2,
+    "MB": 0.02,
+    "seconds": 0.4
+   },
+   {
+    "stage": "citers",
+    "requests": 3,
+    "cost_usd": 0.0003,
+    "results": 229,
+    "MB": 2.5,
+    "seconds": 1.7
+   },
+   {
+    "stage": "refs",
+    "requests": 1,
+    "cost_usd": 0.0001,
+    "results": 27,
+    "MB": 0.02,
+    "seconds": 0.2
+   },
+   {
+    "stage": "author_histories",
+    "requests": 4,
+    "cost_usd": 0.0004,
+    "results": 324,
+    "MB": 1.56,
+    "seconds": 2.2
+   }
+  ]
+ },
+ "cumulative_cost_usd": 0.0601,
+ "duplicate_paid_requests": 0,
+ "extension_complete": true,
+ "remaining_usd": 0.1899,
+ "papers": [
+  {
+   "paper": {
+    "paper_id": 2088770862,
+    "doi": "https://doi.org/10.1103/physrevd.90.023545",
+    "title": "Natural inflation with multiple sub-Planckian axions",
+    "pub_date": "2014-07-30",
+    "pub_year": 2014,
+    "type": "article",
+    "language": "en",
+    "source_id": 4210190737,
+    "cited_by_count": 254,
+    "subfield_id": 3103,
+    "field_id": 31,
+    "domain_id": 3,
+    "primary_score": 0.9419000148773193,
+    "stratum": 3,
+    "pop_count": null,
+    "incl_prob": 1.0,
+    "n_refs": 28,
+    "n_authors": 3,
+    "has_abstract": true,
+    "weight": 1.0
+   },
+   "references_listed": 28,
+   "references_resolved_in_ref_meta": 27,
+   "citing_works_stored": 229,
+   "citing_works_with_metadata": 229,
+   "citing_works_with_authors": 222,
+   "citing_works_with_topics": 229,
+   "authors_stored": 3,
+   "team_authors": 3,
+   "team_authors_with_history": 3,
+   "history_works_per_team_author": [
+    29,
+    79,
+    159
+   ]
+  }
+ ],
+ "normalized_rows": {
+  "atlas_text": 37500,
+  "author_works": 333,
+  "citer_authors": 721,
+  "citer_topics": 409,
+  "citers": 229,
+  "cites": 229,
+  "ref_meta": 27,
+  "subfield_year": 5750,
+  "subfields": 252,
+  "target_authors": 4,
+  "target_refs": 28,
+  "target_text": 2,
+  "targets": 2
+ },
+ "offline_forced_rerun_live_requests": 0,
+ "offline_rebuild": {
+  "rows": 4008,
+  "papers": 2,
+  "seconds": 11.7,
+  "contact_events": 2,
+  "confirmed_events": 2
+ },
+ "verify": "all tables and the cache ok"
+}

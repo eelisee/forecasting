@@ -1,0 +1,40 @@
+# Shared defaults. Scientific parameters live here or in a profile, never in code.
+seed: 20261116
+data_root: data            # relative to the project root; override with DFX_DATA_ROOT
+
+source:
+  base_url: https://api.openalex.org
+  backend: api             # api | fixture
+  per_page: 100            # OpenAlex maximum
+  or_batch: 100            # OR values per filter, OpenAlex maximum
+  author_batch: 25         # authors per history request
+  max_requests_per_second: 5
+  timeout_s: 60
+  max_retries: 6
+  spend_limit_usd: 0.50    # hard cap on cumulative spending recorded in this data root
+  daily_limit_usd: 1.00    # stop when today's (UTC) spending reaches this
+  price_list_usd: 0.0001   # used only when the API does not report a cost
+  price_search_usd: 0.001
+
+contract:
+  confidence_threshold: 0.9
+  age_cap_months: 96
+  horizons_years: [1, 3, 5]
+  citing_types: [article, review, preprint]
+  confirm_citers: 2
+  max_team_authors: 6      # first five authors and the last
+  first_origin_year: 2012
+  last_outcome_year: 2025
+  sealed_from_year: 2023   # labels that need citations dated from this year stay sealed
+  unsealed: false          # set true only after the RQ2 registration
+
+sample:
+  origin_fields:
+    - {id: 26, name: Mathematics}
+    - {id: 31, name: Physics and Astronomy}
+  citation_strata: [0, 1, 5, 20]          # lower bounds of citation-count strata
+  stratum_shares: [0.10, 0.20, 0.30, 0.40]
+
+evaluation:
+  horizon: 1
+planned_targets: [42000, 84000]           # sample sizes the budget report extrapolates to

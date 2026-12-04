@@ -1,0 +1,92 @@
+\section{How the forecasts are evaluated}\label{sec:evaluation}
+\subsection{Log score and skill}
+The main measure of forecast quality is the \emph{log score}, the average logarithmic loss of the forecasts. For a row
+$i$ with outcome $y_i \in \{0,1\}$, forecast $q_i$ and weight $w_i$,
+\[ \ell_i = -\bigl[\,y_i \log q_i + (1-y_i)\log(1-q_i)\,\bigr], \qquad
+   \mathrm{LS} = \frac{\sum_i w_i \ell_i}{\sum_i w_i}. \]
+The log score measures how surprised the model is by what actually happened. Lower is better. It rewards a model for
+giving high probabilities to events that occur, and it punishes confident forecasts that turn out wrong very
+heavily. It is a \emph{proper} scoring rule: a forecaster obtains the best expected score by reporting their true
+belief.
+
+Because events are rare, all log scores are small numbers (about 0.0007--0.006 in this study). They are therefore
+reported as \emph{skill} relative to a reference model:
+\[ \text{skill} = 1 - \frac{\mathrm{LS}(\text{model})}{\mathrm{LS}(\text{reference})}. \]
+A skill of 0.25 against B0 means that the model removes 25\% of the climatology's log loss. Skill 0 means no
+improvement; negative skill means the model is worse than the reference. The main reference is B0. Skill against B1 is
+also reported.
+
+\textbf{Worked example.} For contact at $h=1$, the pooled log score of B0 is 0.002450 and that of M1 is 0.001769. The
+skill of M1 is $1 - 0.001769/0.002450 = 0.278$.
+
+\paragraph{Pooling.} Results are pooled over all test years of a run. The pooled log score is the weighted sum of all
+row losses divided by the weighted number of rows. A paper appears in several test years, with all its at-risk
+subfields in each.
+
+\subsection{Calibration}
+\begin{itemize}
+  \item \textbf{Observed over expected (O/E):} the weighted number of events divided by the sum of the forecasts. A
+        value of 1 means that the overall level is right; 1.15 means that 15\% more events happened than forecast.
+  \item \textbf{Calibration slope:} the slope of a logistic regression of the outcome on $\operatorname{logit}(q)$.
+        A slope of 1 is ideal. A slope below 1 means the forecasts are too extreme: high forecasts are too high and
+        low forecasts too low.
+  \item \textbf{Reliability diagram:} the observed event rate as a function of the forecast, estimated by an isotonic
+        regression of the outcome on the forecast. A calibrated model lies on the diagonal.
+\end{itemize}
+
+\subsection{Ranking: does the model point in the right direction?}
+The log score mixes two qualities: putting events above non-events (ranking) and getting the level right. Two
+measures look at the ranking alone. Both compare the subfields within one paper and one origin year.
+\begin{itemize}
+  \item \textbf{Top-$k$ hit rate:} among all paper-years with at least one event, the share in which at least one
+        subfield that was actually reached is among the $k$ subfields with the highest forecasts ($k = 3$ or $10$).
+        There are up to 251 subfields to choose from.
+  \item \textbf{Event rank:} for each single event, the rank of its subfield among all forecasts for the same paper
+        and year (rank 1 = highest forecast). The median rank and the share of events in the top 3 and top 10 are
+        reported. These measures count events in the sample without weights.
+\end{itemize}
+
+\subsection{Uncertainty}
+All pooled scores and skills come with 95\% intervals from a \emph{paper-cluster bootstrap}. The set of test papers is
+resampled with replacement 200 times. Every resampled paper brings all its rows from all test years with it, because
+forecasts for the same paper are not independent. For each resample the skill is recomputed. The interval runs from
+the 2.5th to the 97.5th percentile of these 200 values. All models are scored on the same resamples, so differences
+between models are compared on identical data. Results for single test years and single destination fields are
+point estimates without intervals.
+
+\subsection{Channel decomposition}
+The contribution of each channel is measured with the eight variants of M1. Let $v(S)$ be the reduction in log score
+that the channel set $S$ achieves over the base model, as a share of the base model's log score:
+\[ v(S) = \frac{\mathrm{LS}(\text{base}) - \mathrm{LS}(\text{base} + S)}{\mathrm{LS}(\text{base})}. \]
+Three summaries are reported for each channel $i$:
+\begin{itemize}
+  \item \textbf{first-in}: $v(\{i\})$, the gain when the channel is added to the base alone;
+  \item \textbf{last-in}: $v(\{1,2,3\}) - v(\{1,2,3\}\setminus\{i\})$, the gain when the channel is added last, i.e.\ the
+        information that no other channel provides;
+  \item \textbf{Shapley share}: the average of the channel's gain over all six orders in which the three channels can be
+        added. The three Shapley shares add up exactly to $v(\{1,2,3\})$, the total gain of all three channels.
+\end{itemize}
+If the channels carried completely separate information, first-in and last-in would be equal. The more they overlap,
+the larger first-in is compared with last-in. Because the channels are correlated, no single number is ``the''
+contribution of a channel. That is why all three summaries are reported.
+
+\subsection{Sensitivity analysis for unsupported forecasts (decision D10)}
+The splines of M1 continue linearly beyond the range of the training data. A test row with an unusual value, for
+example a paper with far more authors than any training paper, can therefore receive an extreme forecast. Every test
+row with at least one input outside the range of the main M1's training rows is flagged. Its forecast is not changed.
+The primary analysis uses all rows (\code{pooled.csv}). A sensitivity analysis repeats the evaluation without the
+flagged rows (\code{pooled\_supported.csv}).
+
+\subsection{Overview of the evaluation runs}
+Table~\ref{tab:runs} lists the six runs that produced forecasts. Two further runs for $h=5$ produced none
+(Section~\ref{sec:design}).
+
+\begin{table}[H]\centering\small
+\caption{Evaluation runs. Pairs are test rows (paper, destination subfield, test year); events are unweighted counts
+in the sample.}\label{tab:runs}
+\begin{tabular}{llrrrr}\toprule
+Run & Test years & Papers & Pairs & Events & Models\\\midrule
+\tabinput{tables_en/runs.tex}
+\bottomrule\end{tabular}\end{table}
+The eleven models of the main runs are B0, B1, the eight M1 variants and M2. The ex-ante runs contain B0 and the
+eight M1 variants.

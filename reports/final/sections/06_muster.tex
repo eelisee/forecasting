@@ -1,0 +1,85 @@
+\section{Auffällige und unerwartete Muster}\label{sec:muster}
+\paragraph{Größe und Popularität sagen wenig darüber, \emph{wohin} eine Arbeit geht.} Das Gravitationsmodell B1 kennt die
+Größe des Zielgebiets, die bisherigen Zitationen, das Alter und den Abstand der Gebiete. Es schlägt die Klimatologie nur
+knapp (Skill 0,021--0,065). Beim Ranking ist es in allen vier Hauptläufen sogar schlechter als die Klimatologie. Beim
+Kontakt ($h=1$) etwa liegt sein Top-3-Treffer bei 0,160--0,185, der von B0 bei 0,258--0,275. Dasselbe gilt für M1 Basis:
+Es senkt den Log-Score um 12--18\,\%, liegt beim Top-3-Treffer aber in allen Läufen und Jahren unter B0. Beide Modelle
+sagen also besser voraus, \emph{wie viel} Kontakt eine Arbeit bekommt, aber nicht, \emph{wo}. Die Klimatologie kennt das
+Gebietspaar und weiß daher, welche Ziele von einem Ursprungsgebiet aus üblich sind.
+
+\paragraph{Die Richtung steckt in den Kanälen.} Beim Kontakt ($h=1$) verdoppelt schon ein einzelner Kanal den
+Top-3-Treffer gegenüber M1 Basis ungefähr: sozial 0,445--0,455, Zitation 0,440--0,470, semantisch 0,384--0,400 gegenüber
+0,205--0,221. Das vollständige M1 erreicht 0,539--0,556, M2 0,589--0,606. Welches Gebiet erreicht wird, zeigt sich also an
+Referenzen, Vorgeschichte der Autoren und Text, nicht an Größe und Popularität.
+
+\paragraph{Der Text ist bei Veröffentlichung so wertvoll wie die Referenzen.} Mit allen Merkmalen ist der semantische Kanal
+(TF-IDF) der schwächste. Ex ante sind die drei Kanäle aber etwa gleich stark, beim Kontakt bringt der Text als letzter
+Kanal sogar den größten Beitrag (0,025 gegenüber 0,024 und 0,021; Intervalle überlappen). Die Rangfolge der Kanäle im
+Hauptlauf beschreibt also vor allem, wie viel die ersten Zitationen nach der Veröffentlichung verraten. Was eine Arbeit
+\emph{mitbringt}, ist auf die drei Kanäle etwa gleich verteilt. Bemerkenswert ist das, weil die Textrepräsentation einfach
+ist und 15--49\,\% der Arbeiten je Feld und Jahr keinen Abstract haben (\texttt{data\_targets\_by\_field\_year.csv}).
+
+\paragraph{Mathematik wandert weiter, Physik bleibt näher.} Die Zielgebiete der beiden Felder unterscheiden sich deutlich.
+Berücksichtigt sind alle Kontakte bis 2022 in der Stichprobe, gewichtet:
+\begin{itemize}
+  \item \textbf{Mathematik:} 46\,\% der Kontakte gehen in eine andere Domäne (Lebens-, Gesundheits- oder
+        Sozialwissenschaften), 37\,\% in andere Felder derselben Domäne (Physical Sciences, z.\,B. Informatik, Ingenieurwesen,
+        Physik) und 18\,\% in andere Teilgebiete der Mathematik.
+  \item \textbf{Physik:} Nur 16\,\% gehen in eine andere Domäne, 62\,\% in andere Felder derselben Domäne (z.\,B. Ingenieurwesen,
+        Materialwissenschaften, Chemie) und 22\,\% in andere Teilgebiete der Physik.
+\end{itemize}
+In den Testjahren ($h=1$) ist die Medizin nach der Mathematik selbst das häufigste Zielfeld mathematischer Arbeiten (16\,\%
+der gewichteten Kontakte), vor Ingenieurwesen (12\,\%) und Informatik (10\,\%). Für die Physik führen Physik (23\,\%),
+Ingenieurwesen (19\,\%) und Materialwissenschaften (18\,\%).
+
+Das hat Folgen für das Modell:
+\begin{itemize}
+  \item \textbf{Ranking:} Die Ziele der Physik sind leichter zu treffen. Beim Kontakt ($h=1$) liegt die Hälfte der
+        tatsächlichen Kontakte aus der Physik unter den drei höchsten Prognosen von M1 (Median-Rang 3), aus der Mathematik
+        erst unter den acht höchsten (Median-Rang 8; Tabelle~\ref{tab:raenge}).
+  \item \textbf{Niveau:} M1 unterschätzt die Kontakte mathematischer Arbeiten insgesamt um 8,5\,\% (O/E 1,085), besonders
+        in die Sozialwissenschaften (1,20), die Wirtschaftswissenschaften (1,37) und die Psychologie (1,28). In der Physik
+        liegt das Niveau insgesamt richtig (1,009); für die acht häufigsten Zielfelder liegt O/E zwischen 0,94 und 1,09. Bei
+        der bestätigten Ankunft ist das Muster ähnlich (Mathematik 1,105, Physik 1,004). Diese Werte sind über alle
+        Testjahre gepoolt und haben keine Intervalle.
+\end{itemize}
+
+\begin{table}[h]\centering\small
+\caption{Rang der tatsächlich erreichten Gebiete unter den Prognosen von M1 (kalibriert; ungewichtete Ereignisse der
+Stichprobe). Top-3 = Anteil der Ereignisse, deren Gebiet unter den drei höchsten Prognosen der Arbeit im selben Jahr liegt.}\label{tab:raenge}
+\resizebox{\textwidth}{!}{\begin{tabular}{l rccc rccc}\toprule
+& \multicolumn{4}{c}{Mathematik} & \multicolumn{4}{c}{Physik}\\\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Lauf & Ereignisse & Top-3 & Top-10 & Median-Rang & Ereignisse & Top-3 & Top-10 & Median-Rang\\\midrule
+C1 Kontakt, $h=1$ & 4\,725 & 35,1\,\% & 54,3\,\% & 8 & 3\,218 & 53,1\,\% & 74,2\,\% & 3\\
+C3 Kontakt, $h=3$ & 11\,357 & 30,3\,\% & 48,8\,\% & 11 & 6\,924 & 48,1\,\% & 69,3\,\% & 4\\
+A1 Ankunft, $h=1$ & 2\,555 & 64,1\,\% & 82,1\,\% & 2 & 1\,922 & 81,7\,\% & 93,9\,\% & 1\\
+A3 Ankunft, $h=3$ & 6\,559 & 54,2\,\% & 72,9\,\% & 3 & 4\,390 & 74,2\,\% & 89,6\,\% & 2\\
+C1 ex ante & 4\,725 & 32,7\,\% & 52,1\,\% & 9 & 3\,218 & 50,4\,\% & 72,6\,\% & 3\\
+A1 ex ante & 2\,555 & 46,3\,\% & 64,7\,\% & 4 & 1\,922 & 64,1\,\% & 83,6\,\% & 2\\\bottomrule
+\end{tabular}}\end{table}
+
+\paragraph{Der Vorsprung der Mathematik beim Skill hängt an späterer Information.} Mit allen Merkmalen ist der Skill in der
+Mathematik höher, ex ante nicht mehr. Der Vorsprung entsteht also aus den Merkmalen, die die angelaufene Diffusion
+beschreiben. Dazu passt, dass das Gravitationsmodell, das bisherige Zitationen nutzt, in der Mathematik deutlich mehr bringt
+(0,042--0,126 gegenüber 0,007--0,031). Ein
+höherer Skill heißt dabei nicht, dass die Prognosen besser treffen: Beim Ranking ist die Physik in jedem Lauf vorn. Skill
+misst die Verbesserung gegenüber der Klimatologie, und die Klimatologie selbst ist für die breit gestreute Mathematik
+schwächer (Log-Score 0,002683 gegenüber 0,002324 beim Kontakt).
+
+\paragraph{Ein gemeinsamer Ausschlag beim Kontakt im Jahr 2016.} 2016 unterschätzen alle Modelle die Zahl der Kontakte um
+11--16\,\%, auch die Klimatologie. Ein Fehler einzelner Modelle ist das also nicht, sondern eine Niveauänderung, die das
+Training nicht kannte. Bei der bestätigten Ankunft gibt es diesen Ausschlag nicht (B0: O/E 1,048). Bemerkenswert: Ohne
+Kalibrierung liegt M1 beim Kontakt 2016 fast genau richtig (O/E 0,996). Die isotone Kalibrierung, gewählt am Vorjahr, hat das
+Niveau in diesem Jahr verschlechtert, in 2015 dagegen deutlich verbessert (M1 von 0,884 auf 1,015). Sie korrigiert das
+Niveau nur so gut, wie das Vorjahr dem Testjahr ähnelt.
+
+\paragraph{Längere Horizonte: gleicher Skill, aber driftendes Niveau.} Der Skill ändert sich von $h=1$ zu $h=3$ kaum
+(Kontakt 0,278 und 0,285, Ankunft 0,499 und 0,495; bei $h=3$ fehlt das Testjahr 2015). Die Zahl der Ereignisse steigt aber über die Jahre: beim Kontakt ($h=1$) von
+1\,701 im Jahr 2015 auf 2\,197 im Jahr 2018 (+29\,\%) bei fast gleicher Zahl von Paaren. Bei $h=3$ liegen Kalibrierung und
+Test drei Jahre auseinander, und die Modelle unterschätzen 2017 und 2018 das Niveau um 11--29\,\%. Die Rangfolge der
+Gebiete bleibt dabei erhalten (Top-3-Treffer von M1 bei C3: 0,590--0,600), nur die absoluten Wahrscheinlichkeiten
+sind zu niedrig.
+
+\paragraph{Was nicht auffällig ist.} Die Sensitivitätsanalyse für Beobachtungen außerhalb des Trainingsbereichs (D10)
+betrifft höchstens 0,56\,\% der Beobachtungen und verändert kein Ergebnis. Es gibt keine Hinweise auf Überanpassung des
+flexiblen Modells: M2 ist in jedem Lauf und jedem Testjahr das beste Modell.

@@ -1,0 +1,29 @@
+# LIVE PIPELINE TESTS - test 1 authorized 20 Nov 2026 (hard cap USD 1.00); test 2 authorized 20 Nov 2026 with a
+# CUMULATIVE cap of USD 0.25 for both tests together. Both run in the same data root, whose ledger already holds
+# test 1's spending, so spend_limit_usd 0.25 below is cumulative over both tests (remaining after test 1: 0.1908).
+# NOT a study sample and never mixed with one: its own data root (data/livetest), one listed paper.
+# Identical to configs/profiles/university.yaml (scenario S1 scope: Mathematics + Physics and Astronomy) except:
+#   - sample.target_ids lists the test papers instead of drawing a sample (selection rules: docs/reports/live_test_plan.md,
+#     docs/reports/live_test2_plan.md); test 2 adds W2088770862 with `dfx harvest --add-test-papers`
+#   - spending caps 0.25 / 0.25 instead of 1.00 / 1.00; source.require_reported_cost true (test 2)
+#   - harvest.require_audit false: a one-paper pipeline test needs no coverage audit; study profiles keep the gate
+profile: livetest
+source:
+  spend_limit_usd: 0.25
+  daily_limit_usd: 0.25
+  require_reported_cost: true
+sample:
+  publication_years: [2004, 2024]
+  papers_per_field_year: 1000
+  atlas_text_per_subfield: 150
+  atlas_text_years: [2004, 2024]
+  size_years: [2003, 2025]
+  exclude_targets_of: [dryrun]
+  target_ids: [2350348863, 2088770862]
+harvest:
+  stages: [subfields, targets, citers, refs, author_histories, sizes, atlas_text]
+  validate_cites_n: 20
+  require_audit: false
+evaluation:
+  test_origins: [2015, 2016, 2017, 2018]
+  confirmation_origins: [2019, 2020, 2021]

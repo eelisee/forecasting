@@ -1,0 +1,81 @@
+\section{Glossary}\label{app:glossary}
+\begin{description}[leftmargin=1.2em,style=nextline,itemsep=0.1em]
+  \item[Ablation] Fitting a model with and without parts of its inputs to measure what each part contributes.
+  \item[Accumulated feature] A feature that describes diffusion after publication, using only information dated up to
+        the forecast moment (citations so far, self-citations, citations from the destination's field).
+  \item[Calibration] Agreement between forecast probabilities and observed frequencies.
+  \item[Channel] One of the three kinds of information studied: social, citation or semantic.
+  \item[Climatology (B0)] A forecast that uses only historical event rates for groups of similar pairs.
+  \item[Confirmed arrival] Two eligible citing works whose primary subfield is the destination and which share no author.
+  \item[Contact] The first eligible citing work that lists the destination among its topics with confidence $\ge 0.9$.
+  \item[Distance class] Same field, same domain or other domain, relative to the paper's field.
+  \item[Eligible citation] A citation by an article, review or preprint, dated on or after the paper, without a shared author.
+  \item[Ex ante] Known at the time of publication; the ex-ante variant uses only such features.
+  \item[First-in / last-in] The gain of a channel when it is added first to the base / last to the other two channels.
+  \item[Horizon $h$] The length of the forecast window in years after the origin year.
+  \item[Log score] Average logarithmic loss of probability forecasts; lower is better.
+  \item[O/E] Observed number of events divided by the sum of the forecasts; 1 means the level is right.
+  \item[Origin year $t$] The year at whose end a forecast is made.
+  \item[Pair] A combination of paper, destination subfield and origin year that is at risk.
+  \item[Risk set] The destination subfields a paper has not yet reached at the forecast moment.
+  \item[Sealed outcome] An outcome that needs citations from 2023 on; withheld until RQ2 is pre-registered.
+  \item[Shapley share] A channel's gain averaged over all orders in which the channels can be added.
+  \item[Skill] $1 - \mathrm{LS(model)} / \mathrm{LS(reference)}$: the share of the reference's log loss that a model removes.
+  \item[Top-$k$ hit rate] Share of paper-years with an event in which a reached subfield is among the $k$ highest forecasts.
+  \item[Weight] The inverse of a paper's probability of being sampled (times, in training, the non-event sampling weight).
+\end{description}
+
+\section{Detailed result tables}
+\begin{table}[H]\centering\footnotesize
+\caption{Channel decomposition of M1 (calibrated) with 95\% bootstrap intervals: gain as a share of the log score of M1
+base.}\label{tab:ablation-full}
+\begin{tabular}{llccc}\toprule
+Run & Channel & first-in & last-in & Shapley\\\midrule
+\tabinput{tables_en/ablation.tex}
+\bottomrule\end{tabular}\end{table}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Results by test year (calibrated, point estimates). Skill against B0 of the same year; O/E and slope of M1
+with all channels; top-3 hit rates of B0, M1 with all channels and M2.}\label{tab:years}
+\resizebox{\textwidth}{!}{\begin{tabular}{llrccccccccc}\toprule
+ & & & \multicolumn{4}{c}{Skill against B0} & \multicolumn{2}{c}{M1 calibration} & \multicolumn{3}{c}{Top-3 hit rate}\\
+\cmidrule(lr){4-7}\cmidrule(lr){8-9}\cmidrule(lr){10-12}
+Run & Year & Events & B1 & M1 base & M1 all & M2 & O/E & slope & B0 & M1 all & M2\\\midrule
+\tabinput{tables_en/years.tex}
+\bottomrule\end{tabular}}\end{table}
+
+\section{Files, reproduction and provenance}\label{app:files}
+\begingroup\sloppy
+\paragraph{Result files.} All numbers in this report come from the following files of the project folder:
+\begin{itemize}
+  \item \code{data/university/normalized/}: the collected tables;
+  \item \code{data/university/raw/http\_cache.sqlite}: the cache of all responses and the cost ledger;
+  \item \code{data/university/runs/eval\_*}: the evaluation runs, each with \code{pooled.csv},
+        \code{pooled\_supported.csv}, \code{metrics.csv}, \code{ablation.csv}, \code{reliability.parquet},
+        \code{support\_flags.parquet}, \code{predictions.parquet} and \code{run.json};
+  \item \code{reports/final/results/}: summaries per run (pooled values, values by origin field, by destination field
+        and event ranks), the data description by field and year (\code{data\_targets\_by\_field\_year.csv}) and the
+        distribution of events by distance up to 2022 (\code{events\_by\_distance\_to2022.csv}). The file
+        \code{events\_by\_distance.csv} also counts events from the sealed period and is not used.
+\end{itemize}
+The population-weighted event rates by origin field (Section~\ref{sec:results}) were computed directly from
+\code{predictions.parquet} of the one-year runs. Except for Tables~\ref{tab:stages}, \ref{tab:data}, \ref{tab:features} and \ref{tab:ablation-short}, all tables
+are generated from the result files by \code{scripts/report\_tables\_en.py}, and all figures by
+\code{scripts/report\_figures\_en.py}.
+
+\paragraph{Reproduction.} The complete analysis runs offline, without new requests:
+\code{scripts/run\_final\_analysis.sh} (build of the features, all evaluation runs and the summaries). It took about
+5.5 hours on a laptop with 36 GB of memory.
+
+\paragraph{Provenance.} All six runs used the same configuration (hash \code{3775e7f17921}), the same code (SHA-256
+beginning \code{87f2b1d22ffa}), the same feature table (feature set \code{8ddb03c6}, SHA-256 beginning
+\code{4deb18632629}), 200 bootstrap replicates, 20 sampled non-events per paper and origin year, and the random seed
+20261116. Software: Python 3.12.6, polars 2.1.0, NumPy 2.5.5, scikit-learn 1.9.1, SciPy 1.18.1.
+
+\paragraph{Further documents.}
+\begin{itemize}
+  \item \code{docs/reports/current\_model\_explained.pdf}: the implemented model;
+  \item \code{docs/university\_model\_design.md}: the design decisions;
+  \item \code{docs/decision\_register.md}: the decisions D1--D11.
+\end{itemize}
+\endgroup

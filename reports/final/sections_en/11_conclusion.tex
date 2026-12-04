@@ -1,0 +1,37 @@
+\section{Conclusion and outlook}\label{sec:conclusion}
+The project built a complete forecasting pipeline for the diffusion of papers from mathematics and physics into other
+fields. The pipeline respects the time order throughout. It was applied to 42,000 papers published 2004--2024 and
+evaluated for two outcomes, two horizons and two information sets. The main results are:
+\begin{itemize}
+  \item \textbf{RQ1 can be answered with yes.} Social, citation and semantic information improve the forecasts
+        substantially beyond base rates and a gravity model. M1 reaches a skill against the climatology of
+        0.278--0.285 for contact and 0.495--0.499 for confirmed arrival.
+  \item \textbf{Much is predictable at publication.} Ex ante, 0.213 (contact) and 0.280 (arrival) remain. The team's
+        history, the references and the text contribute about equally.
+  \item \textbf{Early citations provide the rest.} They explain the lead of the citation channel in the main runs. For
+        confirmed arrival they partly overlap with the event; the main value is there best read as an upper bound.
+  \item \textbf{Size and popularity reveal little about direction.} They help to forecast how much attention a paper
+        receives, but hardly from which field.
+  \item \textbf{Mathematics spreads more widely than physics.} Almost half of its contacts lead to other domains, against
+        a sixth for physics. Physics destinations are therefore easier to hit. The contacts of mathematics with the
+        social sciences are underestimated.
+  \item \textbf{The results are stable} across test years, horizons, fields and the sensitivity analysis. The weakness of
+        the model is changes in level, especially at the three-year horizon.
+\end{itemize}
+
+\textbf{Key insight.} \emph{Where} a paper travels can be read mainly from the paths it brings with it -- its
+references, its authors' history and its text -- and from the first steps it has already taken. Size and popularity
+contribute little.
+
+\paragraph{Outlook.}
+\begin{enumerate}
+  \item \textbf{Confirmation years.} After the model has been frozen, it can be tested once on 2019--2021. Only that
+        would be a test on untouched data.
+  \item \textbf{Separating the arrival result.} A variant that excludes only the overlap with the event would show where
+        between 0.28 and 0.50 the value without overlap lies. This would be a new analysis and would have to be specified
+        in advance.
+  \item \textbf{Level at longer horizons.} A calibration that accounts for rising event rates is an obvious improvement.
+        It would also be a change to the method.
+  \item \textbf{RQ2, field-pair flows and classifier robustness} require new data or new code.
+  \item \textbf{Better text representation.} Whether embeddings strengthen the semantic channel is open and testable.
+\end{enumerate}

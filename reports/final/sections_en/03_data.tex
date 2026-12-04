@@ -1,0 +1,93 @@
+\section{Data}\label{sec:data}
+\subsection{Population and sample}
+The population consists of all OpenAlex records of type \emph{article} whose primary topic lies in Mathematics or in
+Physics and Astronomy and which were published between 2004 and 2024. From this population a sample was drawn
+separately for each field and publication year (a \emph{field-year}): exactly 1,000 articles per field-year, i.e.\
+21,000 per field and 42,000 in total. This design is called scenario S1 (decision D2).
+
+\paragraph{Stratification by citations.} Most articles are cited rarely, and an article that is never cited cannot
+travel anywhere. A simple random sample would therefore contain few diffusion events. The sample is stratified by
+citation count into four strata with fixed shares:
+\begin{itemize}
+  \item never cited: 10\% of the sample;
+  \item 1--4 citations: 20\%;
+  \item 5--19 citations: 30\%;
+  \item 20 or more citations: 40\%.
+\end{itemize}
+Highly cited papers are therefore over-represented on purpose. Every paper receives a \emph{sampling weight}, the
+inverse of its probability of being drawn. All evaluation results in this report are computed with these weights.
+They therefore estimate quantities for the population, not for the over-represented sample. Simple counts of papers
+or events, in contrast, refer to the sample and are marked as unweighted.
+
+The citation counts used for stratification are those recorded at the time of data collection in November 2026. They
+are therefore information from the future of most forecast years. Section~\ref{sec:limits} discusses what this means.
+
+\paragraph{Exclusions.} An earlier development run (the \emph{dry run}) used 320 papers from the same fields. These
+papers are excluded from the sample so that the model was not developed and tested on the same papers. 67 of them
+would have been drawn again and were skipped and replaced.
+
+\subsection{Data collection}
+The data were collected through the OpenAlex interface in several stages (Table~\ref{tab:stages}; the list of
+subfields was retrieved as well) between 21 and 22
+November 2026. Every response was stored locally, every request was recorded with its cost, and no request was paid
+twice. In total 153,846 requests cost USD 15.38, within the approved budget of USD 27.00.
+
+\begin{table}[H]\centering\small
+\caption{Data collection stages, requests and cost.}\label{tab:stages}
+\begin{tabular}{lp{7.4cm}rr}\toprule
+Stage & Content & Requests & Cost (USD)\\\midrule
+probe & checks of the interface & 36 & 0.0035\\
+targets & the 42,000 sampled articles & 695 & 0.0695\\
+citers & all works citing each article, with dates, types, topics and authors & 11,882 & 1.1882\\
+refs & year and subfield of each article's references & 8,268 & 0.8268\\
+author\_histories & earlier works of the first five and the last author & 132,411 & 13.2411\\
+sizes & number of works per subfield and year, 2003--2025 & 44 & 0.0044\\
+atlas & 150 example texts per subfield for the text features & 510 & 0.0510\\\midrule
+total & & 153,846 & 15.3845\\\bottomrule
+\end{tabular}\end{table}
+
+Table~\ref{tab:data} summarises what was collected. All shares are unweighted and therefore describe the stratified
+sample.
+
+\begin{table}[H]\centering\small
+\caption{Collected data (unweighted; shares refer to the sample).}\label{tab:data}
+\begin{tabular}{lrr}\toprule
+ & Mathematics & Physics\\\midrule
+sampled articles & 21,000 & 21,000\\
+with an abstract & 62.9\% & 74.0\%\\
+with a known reference list & 87.8\% & 87.0\%\\
+with author information & 97.6\% & 97.4\%\\
+median number of authors & 2 & 3\\
+more than 50 authors & 0.01\% & 0.93\%\\
+median number of references & 20 & 28\\
+mean / median citations (2026, sample) & 30.4 / 12 & 35.5 / 12\\\bottomrule
+\end{tabular}\\[0.4em]
+\parbox{0.8\textwidth}{\footnotesize Totals over both fields: 988,075 citing works, 1,171,881 citation links,
+1,250,235 references with metadata for 809,426 referenced works, 149,784 links between sampled articles and their
+authors, 12,455,884 earlier
+works of these authors and 37,500 example texts for 250 subfields. 39,572 articles are recorded as English.}
+\end{table}
+
+\paragraph{Data quality and the coverage audit.} Before the main collection, a coverage audit checked the share of
+articles with an abstract in each field-year, using random samples of 200 articles per field-year (cost USD 0.0331).
+The audited share lay between 55\% and 77\% in Mathematics and between 56.5\% and 86.5\% in Physics. Earlier years
+are less well covered: in the sample, the share with an abstract rises from about 51--60\% (Mathematics, 2004--2010)
+and 64--72\% (Physics) to 75--76\% and 84--86\% in 2023--2024. The rule fixed in advance (decision D1) was to
+exclude a field-year only if the whole 95\% confidence interval of its abstract share lay below 50\%. No field-year
+met this condition. For four field-years the interval touched the 50\% line (Mathematics 2004, 2007 and 2019; Physics
+2007); they remain in the sample. Missing abstracts, reference lists or authors are not imputed. They are flagged and
+enter the models as features.
+
+\subsection{From raw data to the forecasting panel}
+The raw tables are turned into a \emph{panel} of pairs in three steps.
+\begin{enumerate}
+  \item \textbf{Events.} For each article and subfield, the contact date and the confirmed-arrival date are derived
+        from the eligible citations (Section~\ref{sec:background}).
+  \item \textbf{Risk sets.} For each article, each origin year from 2012 on and each subfield not yet reached, one row
+        is created. The article's own primary subfield is excluded.
+  \item \textbf{Labels.} Each row gets a label for each outcome and horizon. A label is left empty when the pair is not
+        at risk, when the outcome window ends after 2025 (the last complete year), or when the window needs citations
+        dated 2023 or later. The last rule \emph{seals} recent outcomes until RQ2 has been pre-registered.
+\end{enumerate}
+The full panel has 52,644,909 rows for origin years 2012--2024. The 35 features of Section~\ref{sec:models} were
+computed for every row. Only rows with a non-empty label enter the evaluation.

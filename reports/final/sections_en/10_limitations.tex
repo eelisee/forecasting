@@ -1,0 +1,82 @@
+\section{Limitations}\label{sec:limits}
+\subsection{Scope of the evaluation}
+\begin{itemize}
+  \item The five-year horizon cannot be evaluated on the development years (Section~\ref{sec:design}). The three-year
+        horizon has only three test years (2016--2018).
+  \item The ex-ante runs contain only B0 and M1, as specified in advance.
+  \item Results for single test years and single destination fields are point estimates without intervals.
+        Differences between mathematics and physics were not tested formally.
+  \item Event counts and ranks (Table~\ref{tab:ranks}) are unweighted counts of the sample. Skill, O/E, event rates and
+        the shares of destinations are weighted to the population.
+  \item The distribution of events by distance (Figure~\ref{fig:distance}) uses only events up to 2022, because later
+        outcomes are sealed.
+\end{itemize}
+
+\subsection{Components that are missing}
+Several parts of the original specification are not implemented. The report does not present them as available.
+\begin{itemize}
+  \item \textbf{RQ2}, the paths of arrival with five analytical layers, and the analysis of change after 2023.
+  \item \textbf{Field-pair flows (decision D6).} The specification foresaw features based on how strongly fields cite
+        each other, for example a flow-weighted proximity between the paper's references and the destination. The
+        owner decided that the flows remain part of the analysis and should be collected after the paper harvest.
+        They require a separate data collection, which was not permitted for this final analysis. All results for the
+        citation channel therefore refer to the version without flow features.
+  \item \textbf{Robustness to the classifier.} OpenAlex has changed its topic classifier. A comparison of the outcomes
+        under the old and the new classification was planned. It requires downloading frozen label files of several
+        hundred megabytes and was not carried out.
+  \item \textbf{Establishment}, a secondary outcome, is not implemented.
+  \item \textbf{Text embeddings} as an alternative to TF-IDF are not implemented.
+  \item \textbf{Prospective forecasts}, deposited before the outcomes exist, have not been issued.
+\end{itemize}
+
+\subsection{Data and classification}
+\begin{itemize}
+  \item All areas come from the automatic topic classification of OpenAlex. Its errors feed directly into the outcomes.
+        A contact only requires that a citing work lists the destination among its topics with a confidence of at
+        least 0.9.
+  \item About a third of the mathematics articles and a quarter of the physics articles in the sample have no
+        abstract. For them the semantic channel relies on the title alone. About 13\% have no known reference list, so
+        that their reference features are empty. Missing values are flagged, not imputed.
+  \item Example texts exist for 250 of the 252 subfields. The text features cover only English texts.
+  \item OpenAlex lists at most 100 authors per work in the responses used, so author counts of 100 may be truncated
+        (open decision D11). This concerns only papers with very large teams (more than 50 authors: 0.01\% of the
+        mathematics and 0.93\% of the physics articles).
+\end{itemize}
+
+\subsection{Sample}
+The sample was stratified by the citation count recorded in 2026. This is information from the future of the
+forecast years: selection into the sample depends on later success. The sampling weights correct estimates for the
+population. They do not change the fact that highly cited papers are observed much more often, so that the models are
+trained and tested mainly on such papers. Comparisons between models on the same rows are less affected by this than
+absolute event rates. The sample contains only articles, no reviews or conference papers.
+
+\subsection{Evaluation}
+\begin{itemize}
+  \item \textbf{No untouched hold-out set.} The test years 2015--2018 were also used in the development of the model,
+        although only through the dry run with 320 different papers. The confirmation years 2019--2021 are locked, but
+        they were looked at once in the dry run. The results are therefore a careful development evaluation, not a
+        prospective validation.
+  \item \textbf{No prospective forecasts.} No genuine forecasts for future years were issued and checked later.
+  \item \textbf{Coupling for confirmed arrival.} The accumulated citation features can already see the first of the two
+        required citations. The ex-ante variant shows how large this part can be at most: the skill of M1 falls from
+        0.499 to 0.280. How much of the difference is overlap and how much legitimate information cannot be separated
+        (Section~\ref{sec:discussion}).
+  \item \textbf{Calibration on a single year.} The calibration map is fitted on one validation year. Changes in level
+        between that year and the test year are not anticipated (Section~\ref{sec:patterns}).
+\end{itemize}
+
+\subsection{Models}
+\begin{itemize}
+  \item B0 always selected the weakest shrinkage and M1 always the weakest penalty of the candidate values. The
+        optimum may lie outside the searched range, and a less regularised M1 might perform somewhat better.
+  \item In two test years of the three-year contact run, M2 used the maximum of 400 trees. A larger limit might improve
+        M2 slightly there.
+  \item The splines of M1 extrapolate linearly beyond the training range. This is handled by flagging (D10), not by
+        changing the model. The sensitivity analysis shows no effect on the results.
+\end{itemize}
+
+\subsection{Interpretation}
+The channel comparisons show which information improves the forecasts, not why ideas travel. A contribution of the
+social channel is not evidence of a causal effect of collaboration. Because the channels are correlated, the
+contribution of one channel depends on which others are already in the model; this is why several decompositions are
+reported.

@@ -1,0 +1,25 @@
+\section*{Zusammenfassung}
+Lässt sich vorhersagen, in welche anderen Fachgebiete eine wissenschaftliche Arbeit getragen wird? Das Projekt untersucht
+das für 42\,000 Arbeiten aus Mathematik und Physik (2004--2024, OpenAlex). Für jedes Paar aus Arbeit und einer der 251
+übrigen Subdisziplinen schätzt ein Modell jährlich zwei Wahrscheinlichkeiten. Die erste ist die für einen \emph{Kontakt},
+also die erste Zitation aus dem Zielgebiet. Die zweite ist die für eine \emph{bestätigte Ankunft}, also Zitationen durch
+zwei Werke ohne gemeinsame Autoren. Geprüft wird, ob drei Arten von Information die Vorhersage über Basisraten hinaus
+verbessern:
+\begin{itemize}
+  \item sozial (Vorgeschichte der Autoren);
+  \item zitationsbasiert (Referenzen und Zitationen);
+  \item semantisch (TF-IDF-Ähnlichkeit des Textes).
+\end{itemize}
+Bewertet wird streng zeitlich auf den Testjahren 2015--2018, mit Horizonten von einem und drei Jahren.
+
+Die penalisierte logistische Regression M1 senkt den Prognosefehler (Log-Score) gegenüber einer Klimatologie beim Kontakt
+um 27,8\,\% [26,8; 28,6] (ein Jahr) bzw.\ 28,5\,\% (drei Jahre). Bei der bestätigten Ankunft sind es 49,9\,\% bzw.\ 49,5\,\%.
+Ein Gradient-Boosting-Modell ist jeweils um 2,5--3,9 Prozentpunkte besser. Ein Gravitationsmodell aus Größe und
+Popularität erreicht nur 2--7\,\%. Ist nur bekannt, was bei Veröffentlichung feststeht, bleiben 21,3\,\% (Kontakt) und
+28,0\,\% (Ankunft). Dazu tragen die drei Kanäle etwa gleich viel bei. Der Rest stammt aus den ersten Zitationen. Bei der
+Ankunft überschneidet er sich teilweise mit dem Ereignis selbst.
+
+Mathematische Arbeiten streuen weiter als physikalische: Fast die Hälfte ihrer Kontakte geht in andere Domänen. Ihre Ziele
+sind daher schwerer zu treffen. Die Ergebnisse sind über Testjahre, Felder und eine Sensitivitätsanalyse stabil. Die zweite
+Forschungsfrage (Pfade der Diffusion) ist nicht umgesetzt. Die Ergebnisse beschreiben Prognosegüte, keine kausalen
+Effekte, und sind nicht prospektiv validiert.

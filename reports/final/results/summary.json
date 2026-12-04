@@ -1,0 +1,12 @@
+{
+ "runs": {
+  "A1": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_A1_20261122T183400Z",
+  "A1_exante": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_A1_exante_20261122T220108Z",
+  "A3": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_A3_20261122T203526Z",
+  "A5": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_A5_20261122T224111Z",
+  "C1": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_C1_20261122T171642Z",
+  "C1_exante": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_C1_exante_20261122T211732Z",
+  "C3": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_C3_20261122T194727Z",
+  "C5": "/Users/canis/forecasting-scientific-ideas/data/university/runs/eval_C5_20261122T224109Z"
+ }
+}

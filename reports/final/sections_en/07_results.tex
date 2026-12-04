@@ -1,0 +1,211 @@
+\section{Results}\label{sec:results}
+All results refer to the calibrated forecasts, are weighted to the population and, unless stated otherwise, are
+pooled over the test years of a run. Intervals are 95\% paper-cluster bootstrap intervals.
+
+\subsection{Overview}
+Figure~\ref{fig:skill} and Table~\ref{tab:main} show the skill of the four main models in all six runs. Three results
+stand out.
+\begin{itemize}
+  \item M1 with all three channels is far better than both baselines in every run.
+  \item M2 is better again, by a smaller margin.
+  \item The gravity model B1, which uses size and popularity, is only slightly better than the climatology.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_en/fig2_skill.pdf}
+\caption{Skill of the main models against the climatology B0, with 95\% bootstrap intervals. Each row is one
+evaluation run. The ex-ante runs contain only B0 and M1.}\label{fig:skill}
+\end{figure}
+
+\begin{table}[H]\centering\footnotesize
+\caption{Skill against B0 (and, for M1, against B1), calibrated forecasts, all rows, with 95\% bootstrap
+intervals.}\label{tab:main}
+\resizebox{\textwidth}{!}{\begin{tabular}{lccccc}\toprule
+Run & B1 gravity & M1 base & M1 all channels & M2 boosting & M1 all channels vs B1\\\midrule
+\tabinput{tables_en/main.tex}
+\bottomrule\end{tabular}}\end{table}
+
+\subsection{First contact}
+For a first contact within one year, M1 with all three channels reduces the log loss of the climatology by 27.8\%
+[26.8, 28.6] and that of the gravity model by 25.8\% [25.0, 26.6]. The base model without channels reaches 12.0\%.
+With a three-year horizon the values are almost the same: 28.5\% [27.4, 29.4] against B0 and 27.0\% [26.2, 27.9]
+against B1. For contact, RQ1 can therefore be answered with yes at both horizons.
+
+M2 is 3.5 ($h=1$) and 3.9 ($h=3$) percentage points better than M1, and the intervals do not overlap. Part of the
+information thus lies in non-linear effects or interactions that the additive M1 does not represent.
+
+Table~\ref{tab:subsets} shows all eight variants of M1. For contact the pattern is regular:
+\begin{itemize}
+  \item every single channel improves on the base (social 0.221, citation 0.226, semantic 0.193 at $h=1$, against
+        0.120 for the base);
+  \item every pair of channels is better than every single channel;
+  \item all three together are best.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Skill against B0 of the eight M1 variants (point estimates; the intervals in the result files are about
+$\pm 0.01$ wide).}\label{tab:subsets}
+\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{2}{c}{Contact} & \multicolumn{2}{c}{Arrival} & Contact & Arrival\\
+M1 variant & $h=1$ & $h=3$ & $h=1$ & $h=3$ & ex ante & ex ante\\\midrule
+\tabinput{tables_en/subsets.tex}
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Confirmed arrival}
+For confirmed arrival, M1 reaches a skill of 0.499 [0.491, 0.508] at $h=1$ and 0.495 [0.484, 0.506] at $h=3$. M2
+reaches 0.530 and 0.520. These values are almost twice as high as for contact. The ranking is also much better: in
+84--87\% of the paper-years with an arrival, a subfield that was actually reached is among the three highest
+forecasts of M1, against 27--30\% for the climatology (test years of the one-year run).
+
+These values cannot be compared directly with contact. A confirmed arrival requires two citations from the
+destination subfield. Once the first has been made, the accumulated citation features already see half of the event.
+The difference shows up in the channels: the citation channel alone reaches 0.477, more than the social and semantic
+channels together (0.360). The ex-ante runs show how much of the skill remains without this information.
+
+\subsection{Information available at publication (ex ante)}\label{sec:res-exante}
+The ex-ante runs use only the features fixed at publication: team history, references and text, plus the controls.
+\begin{itemize}
+  \item \textbf{Contact:} M1 reaches 0.213 [0.207, 0.221] instead of 0.278. About three quarters of the gain over the
+        climatology are thus available when the paper is published.
+  \item \textbf{Confirmed arrival:} M1 reaches 0.280 [0.268, 0.290] instead of 0.499. A little more than half of the
+        gain is available at publication. The rest comes from the diffusion that has happened by the forecast moment,
+        which can include the first of the two citations of the event.
+  \item In both ex-ante runs each channel improves on the base, every pair of channels is better than every single
+        channel and all three together are best (Table~\ref{tab:subsets}).
+\end{itemize}
+The ex-ante skill for arrival (0.280) is a cautious estimate of what can be forecast without any overlap with the
+event. It is somewhat higher than the ex-ante skill for contact (0.213).
+
+\subsection{The contribution of each channel}
+Figure~\ref{fig:channels} shows the Shapley shares of the three channels in every run, and Table~\ref{tab:ablation-short}
+the first-in and last-in gains. Appendix Table~\ref{tab:ablation-full} gives all values with intervals.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_en/fig3_channels.pdf}
+\caption{Shapley shares of the three channels: the gain of M1 with all channels over M1 base, split into the
+contributions of the channels, as a share of the base model's log score. The bar lengths add up to the total gain.}\label{fig:channels}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Channel gains as a share of the log score of M1 base (point estimates; intervals in Appendix
+Table~\ref{tab:ablation-full}).}\label{tab:ablation-short}
+\begin{tabular}{lcccccc}\toprule
+ & \multicolumn{3}{c}{added first (first-in)} & \multicolumn{3}{c}{added last (last-in)}\\\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Run & social & citation & semantic & social & citation & semantic\\\midrule
+Contact, $h=1$ & 0.115 & 0.120 & 0.083 & 0.023 & 0.032 & 0.022\\
+Contact, $h=3$ & 0.111 & 0.120 & 0.088 & 0.021 & 0.033 & 0.027\\
+Arrival, $h=1$ & 0.181 & 0.365 & 0.118 & 0.011 & 0.169 & 0.012\\
+Arrival, $h=3$ & 0.181 & 0.343 & 0.129 & 0.017 & 0.158 & 0.018\\\midrule
+Contact, $h=1$, ex ante & 0.094 & 0.084 & 0.076 & 0.024 & 0.021 & 0.025\\
+Arrival, $h=1$, ex ante & 0.131 & 0.129 & 0.101 & 0.028 & 0.032 & 0.028\\\bottomrule
+\end{tabular}\end{table}
+
+Three findings stand out.
+\begin{itemize}
+  \item \textbf{The channels overlap strongly.} For contact at $h=1$, each channel alone removes 8--12\% of the base
+        model's log loss, but all three together remove only 17.9\%, not the 31.7\% that the single gains add up to.
+        The last-in gains, which measure what only that channel provides, sum to 7.7\%. The rest of the gain is
+        information that at least two channels carry.
+  \item \textbf{With all features, the citation channel leads.} For contact it has the largest gain in every summary.
+        For confirmed arrival it dominates: Shapley share 0.255 [0.247, 0.261], against 0.084 for the social and 0.053
+        for the semantic channel.
+  \item \textbf{Ex ante, the three channels are about equally strong.} For contact the Shapley shares are 0.055, 0.048
+        and 0.045, and the last-in gains lie between 0.021 and 0.025 with overlapping intervals. For arrival the
+        citation channel's Shapley share falls from 0.255 to 0.074 [0.067, 0.079]. Its lead therefore comes almost
+        entirely from the citations received after publication, not from the reference list.
+\end{itemize}
+
+\subsection{Stability across test years}
+Figure~\ref{fig:years} shows the skill of the main models for each test year. In every run and every test year the
+order of the models is the same: B0 below B1 below M1 base below M1 below M2 (B1 and M2 are not part of the
+ex-ante runs). The skill of M1 varies by at most
+0.03 between years within a run (0.263--0.292 for contact at $h=1$; 0.499--0.501 for arrival at $h=1$). Appendix
+Table~\ref{tab:years} lists all values.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_en/fig4_years.pdf}
+\caption{Skill against B0 by test year (point estimates). For $h=3$ the test year 2015 cannot be evaluated.}\label{fig:years}
+\end{figure}
+
+\subsection{Calibration}
+Figure~\ref{fig:reliability} shows reliability diagrams for the one-year runs. Over almost six orders of magnitude of
+forecast probability, the curves of B0, M1 and M2 follow the diagonal closely. The calibrated forecasts are thus
+well calibrated not only on average but across almost the whole range. Only at the highest forecasts, above roughly
+0.05, does the curve of M1 fall below the diagonal: there its forecasts are too high.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_en/fig5_reliability.pdf}
+\caption{Reliability diagrams (both axes logarithmic): observed event rate against the calibrated forecast, estimated
+by isotonic regression on all test rows of the one-year runs. The dotted line is perfect calibration.}\label{fig:reliability}
+\end{figure}
+
+The numerical measures confirm this, with two exceptions.
+\begin{itemize}
+  \item In all one-year runs, including the ex-ante runs, the calibration slopes of all models lie between 0.948 and
+        0.997. In the two main one-year runs, the ratio of observed to expected events for M1 and M2 lies between 0.964
+        and 1.087 in every test year except one.
+  \item \textbf{Exception 1:} for contact in 2016, all models forecast too few events (O/E 1.152 for M1 and 1.112 for M2;
+        Section~\ref{sec:patterns}).
+  \item \textbf{Exception 2:} at the three-year horizon the level drifts. In 2017 and 2018, B0, M1 and M2 forecast
+        11--29\% too few events for both outcomes (O/E between 1.110 and 1.292), and the calibration slopes fall to as
+        low as 0.916.
+\end{itemize}
+
+The recalibration step matters little for contact and for M2. It matters for M1 in the arrival runs, where it raises
+the skill from 0.462 to 0.499 ($h=1$) and from 0.469 to 0.495 ($h=3$; Table~\ref{tab:calib}).
+
+\begin{table}[H]\centering\small
+\caption{Effect of recalibration: skill against B0 of the raw / calibrated forecasts.}\label{tab:calib}
+\begin{tabular}{lcc}\toprule
+Run & M1 all channels & M2\\\midrule
+\tabinput{tables_en/calib.tex}
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Ranking quality}
+The top-$k$ hit rates per test year are in Appendix Table~\ref{tab:years}. For contact at $h=1$, a subfield that was
+actually reached is among the three highest forecasts in the following share of paper-years with a contact:
+\begin{itemize}
+  \item 26--28\% for the climatology B0;
+  \item 16--19\% for the gravity model B1 and 21--22\% for M1 base (both below B0);
+  \item 54--56\% for M1 with all channels and 59--61\% for M2.
+\end{itemize}
+Among the ten highest forecasts, M1 finds a reached subfield in 74--76\% of the paper-years and M2 in 78--80\%.
+
+\subsection{Mathematics and Physics}
+Table~\ref{tab:fields} splits the test papers by origin field. The estimation and the bootstrap are the same as in
+the pooled results, and each field is compared with B0 on the same papers.
+
+\begin{table}[H]\centering\footnotesize
+\caption{Skill against B0 by origin field (calibrated): B1, M1 base, M1 with all channels (95\% interval) and M2.}\label{tab:fields}
+\resizebox{\textwidth}{!}{\begin{tabular}{lcccccccc}\toprule
+ & \multicolumn{4}{c}{Mathematics} & \multicolumn{4}{c}{Physics}\\\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Run & B1 & M1 base & M1 all & M2 & B1 & M1 base & M1 all & M2\\\midrule
+\tabinput{tables_en/fields.tex}
+\bottomrule\end{tabular}}\end{table}
+
+\begin{itemize}
+  \item With all features, B1, M1 base, M1 and M2 reach a higher skill for mathematics than for physics in all four main
+        runs.
+  \item Ex ante the difference disappears. For M1 with all channels, physics is even slightly ahead (contact 0.215
+        against 0.210; arrival 0.284 against 0.272), with overlapping intervals.
+  \item The gravity model does not improve on the climatology for physics contacts (0.007 [$-$0.006, 0.019] at $h=1$).
+\end{itemize}
+No formal test of the differences between the fields was carried out.
+
+\paragraph{Event rates.} In the sample, papers from mathematics produce 47\% more contacts than papers from physics
+(4,725 against 3,218 in the one-year test years, with almost the same number of pairs). This is an effect of the
+stratification by citations. With the sampling weights the rates per pair are almost equal: 0.032\% for mathematics
+and 0.030\% for physics for contact, and 0.016\% against 0.018\% for confirmed arrival.
+
+\subsection{Sensitivity analysis (D10)}
+In each run 0.40--0.56\% of the test rows have at least one input outside the training range of M1
+(Table~\ref{tab:support}). Without these rows no skill changes by more than 0.002. The main results therefore do not
+depend on unsupported forecasts.
+
+\begin{table}[H]\centering\small
+\caption{Primary analysis (all rows) and sensitivity analysis (rows within the training range): flagged rows and skill
+against B0, all rows / supported rows. The last column is the largest change over all models of the run.}\label{tab:support}
+\begin{tabular}{lrrccc}\toprule
+Run & flagged rows & share & M1 all channels & M2 & largest change\\\midrule
+\tabinput{tables_en/support.tex}
+\bottomrule\end{tabular}\end{table}

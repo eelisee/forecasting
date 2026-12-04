@@ -1,0 +1,270 @@
+{
+ "C1": {
+  "rows_with_forecast": 180484,
+  "papers": 280,
+  "paper_origin_pairs": 720,
+  "test_origins": [
+   2016,
+   2017,
+   2018
+  ],
+  "observed_events": 95,
+  "expected_events_unweighted": 60.4,
+  "q_quantiles": {
+   "min": 1.874583858058469e-05,
+   "p50": 6.101690782051195e-05,
+   "p90": 0.000472683321033103,
+   "p99": 0.0035758072959541304,
+   "p99.9": 0.033423711722730655,
+   "max": 0.47196518769134277
+  },
+  "share_rows_q_above_0.01": 0.002820194587885907,
+  "share_rows_q_above_0.1": 0.00022162629374348973,
+  "events_ranked_top3": 47,
+  "events_ranked_top10": 57,
+  "median_rank_of_events_of_about_250": 4.0,
+  "by_destination_field_top8": [
+   {
+    "field_name": "Mathematics",
+    "expected": 8.149844696952032,
+    "observed": 16
+   },
+   {
+    "field_name": "Engineering",
+    "expected": 7.618076865339252,
+    "observed": 15
+   },
+   {
+    "field_name": "Physics and Astronomy",
+    "expected": 7.2676592869937355,
+    "observed": 12
+   },
+   {
+    "field_name": "Medicine",
+    "expected": 5.980413534325583,
+    "observed": 6
+   },
+   {
+    "field_name": "Computer Science",
+    "expected": 3.854571092125439,
+    "observed": 9
+   },
+   {
+    "field_name": "Social Sciences",
+    "expected": 3.8184572624666018,
+    "observed": 4
+   },
+   {
+    "field_name": "Materials Science",
+    "expected": 3.3874830649725594,
+    "observed": 8
+   },
+   {
+    "field_name": "Environmental Science",
+    "expected": 2.1633750301350503,
+    "observed": 2
+   }
+  ]
+ },
+ "C3": {
+  "rows_with_forecast": 180484,
+  "papers": 280,
+  "paper_origin_pairs": 720,
+  "test_origins": [
+   2016,
+   2017,
+   2018
+  ],
+  "observed_events": 243,
+  "expected_events_unweighted": 162.6,
+  "q_quantiles": {
+   "min": 3.0358544402641222e-05,
+   "p50": 0.00013908720181913934,
+   "p90": 0.0010600618315159019,
+   "p99": 0.009880769403058126,
+   "p99.9": 0.08183785181208388,
+   "max": 0.9614471067324806
+  },
+  "share_rows_q_above_0.01": 0.00976817889674431,
+  "share_rows_q_above_0.1": 0.0008865051749739589,
+  "events_ranked_top3": 107,
+  "events_ranked_top10": 142,
+  "median_rank_of_events_of_about_250": 6.0,
+  "by_destination_field_top8": [
+   {
+    "field_name": "Mathematics",
+    "expected": 25.951353552060517,
+    "observed": 30
+   },
+   {
+    "field_name": "Physics and Astronomy",
+    "expected": 22.557181826012638,
+    "observed": 31
+   },
+   {
+    "field_name": "Engineering",
+    "expected": 21.624734195958673,
+    "observed": 35
+   },
+   {
+    "field_name": "Medicine",
+    "expected": 14.17034771863874,
+    "observed": 16
+   },
+   {
+    "field_name": "Computer Science",
+    "expected": 10.99756142431236,
+    "observed": 21
+   },
+   {
+    "field_name": "Materials Science",
+    "expected": 10.597933281394479,
+    "observed": 16
+   },
+   {
+    "field_name": "Social Sciences",
+    "expected": 7.8382476408611,
+    "observed": 9
+   },
+   {
+    "field_name": "Earth and Planetary Sciences",
+    "expected": 5.211137715752295,
+    "observed": 8
+   }
+  ]
+ },
+ "A1": {
+  "rows_with_forecast": 180596,
+  "papers": 280,
+  "paper_origin_pairs": 720,
+  "test_origins": [
+   2016,
+   2017,
+   2018
+  ],
+  "observed_events": 54,
+  "expected_events_unweighted": 72.2,
+  "q_quantiles": {
+   "min": 1.3120588363772351e-05,
+   "p50": 2.444185599996017e-05,
+   "p90": 8.566473953568825e-05,
+   "p99": 0.0007896024840248837,
+   "p99.9": 0.08582447880684116,
+   "max": 0.7043961515313628
+  },
+  "share_rows_q_above_0.01": 0.003056546102903719,
+  "share_rows_q_above_0.1": 0.0008527320649405302,
+  "events_ranked_top3": 44,
+  "events_ranked_top10": 51,
+  "median_rank_of_events_of_about_250": 1.0,
+  "by_destination_field_top8": [
+   {
+    "field_name": "Engineering",
+    "expected": 9.79557696125358,
+    "observed": 6
+   },
+   {
+    "field_name": "Mathematics",
+    "expected": 8.500262107136418,
+    "observed": 11
+   },
+   {
+    "field_name": "Physics and Astronomy",
+    "expected": 6.947137079568602,
+    "observed": 7
+   },
+   {
+    "field_name": "Materials Science",
+    "expected": 5.454189592587566,
+    "observed": 4
+   },
+   {
+    "field_name": "Computer Science",
+    "expected": 4.432353554566879,
+    "observed": 5
+   },
+   {
+    "field_name": "Medicine",
+    "expected": 4.062215032285698,
+    "observed": 3
+   },
+   {
+    "field_name": "Decision Sciences",
+    "expected": 2.948400058944518,
+    "observed": 5
+   },
+   {
+    "field_name": "Earth and Planetary Sciences",
+    "expected": 2.903601519258709,
+    "observed": 2
+   }
+  ]
+ },
+ "A3": {
+  "rows_with_forecast": 180596,
+  "papers": 280,
+  "paper_origin_pairs": 720,
+  "test_origins": [
+   2016,
+   2017,
+   2018
+  ],
+  "observed_events": 148,
+  "expected_events_unweighted": 172.5,
+  "q_quantiles": {
+   "min": 1.7284694364635233e-05,
+   "p50": 5.570259635569078e-05,
+   "p90": 0.0003203456923393022,
+   "p99": 0.005162428500375261,
+   "p99.9": 0.19245978175907966,
+   "max": 0.8482208271116347
+  },
+  "share_rows_q_above_0.01": 0.006932600943542493,
+  "share_rows_q_above_0.1": 0.002104144056346763,
+  "events_ranked_top3": 100,
+  "events_ranked_top10": 124,
+  "median_rank_of_events_of_about_250": 2.0,
+  "by_destination_field_top8": [
+   {
+    "field_name": "Mathematics",
+    "expected": 20.83857964492338,
+    "observed": 25
+   },
+   {
+    "field_name": "Engineering",
+    "expected": 20.533686508914283,
+    "observed": 17
+   },
+   {
+    "field_name": "Physics and Astronomy",
+    "expected": 16.72324349354928,
+    "observed": 18
+   },
+   {
+    "field_name": "Materials Science",
+    "expected": 10.664550164049063,
+    "observed": 11
+   },
+   {
+    "field_name": "Medicine",
+    "expected": 10.113983252142448,
+    "observed": 6
+   },
+   {
+    "field_name": "Computer Science",
+    "expected": 8.99241029158349,
+    "observed": 14
+   },
+   {
+    "field_name": "Social Sciences",
+    "expected": 6.03133191377467,
+    "observed": 6
+   },
+   {
+    "field_name": "Earth and Planetary Sciences",
+    "expected": 5.075428008635958,
+    "observed": 9
+   }
+  ]
+ }
+}

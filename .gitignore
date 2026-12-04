@@ -1,0 +1,25 @@
+# data, caches and model artifacts never go into version control
+data/
+*.sqlite
+*.sqlite-journal
+*.parquet
+*.joblib
+runs/
+# credentials
+.env
+.env.*
+!.env.example
+# python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+dist/
+.DS_Store
+# backups of files replaced by later increments
+archive/
+# personal tool files
+.Rhistory
+.Rproj.user/
+logs/

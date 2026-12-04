@@ -1,0 +1,19 @@
+\section{Forschungsfrage und Motivation}
+Wissenschaftliche Ideen bleiben selten in dem Fach, in dem sie entstehen. Ein Ergebnis aus der numerischen Mathematik wird
+in der Strömungsmechanik verwendet, eine Methode aus der Teilchenphysik in der medizinischen Bildgebung. Ob und wohin
+eine Arbeit ihr Ursprungsgebiet verlässt, ist für Forschende, Förderinstitutionen und die Wissenschaftsforschung
+interessant. Es ist aber schwer vorherzusagen, weil die meisten Arbeiten nur in wenigen anderen Gebieten
+überhaupt wahrgenommen werden.
+
+Das Projekt behandelt diese Frage als Prognoseaufgabe. Für eine Arbeit $p$ aus Mathematik oder Physik, ein Zielgebiet $g$
+(eine der 252 OpenAlex-Subdisziplinen) und einen Prognosezeitpunkt $t$ wird die Wahrscheinlichkeit geschätzt, dass $p$
+innerhalb von $h$ Jahren nach $t$ in $g$ ankommt. Die erste Forschungsfrage (RQ1) lautet:
+\emph{Verbessern drei Arten von Information -- soziale (wer die Arbeit geschrieben hat und wo diese Personen schon
+gearbeitet haben), zitationsbasierte (was die Arbeit zitiert und wer sie bisher zitiert hat) und semantische (worum es im
+Text geht) -- die Vorhersage über ein Basismodell hinaus, das nur Alter, Größe des Zielgebiets und ähnliche Kontrollgrößen
+kennt?} Die Prognosen werden streng zeitlich geprüft: Ein Modell sieht nur Information bis zum Prognosezeitpunkt und wird
+an späteren Jahren bewertet.
+
+Die zweite Forschungsfrage (RQ2) über die Pfade, auf denen Ideen ankommen, ist mit fünf vorab festgelegten analytischen
+Ebenen geplant. Sie hängt laut Spezifikation an Outcomes ab 2023, die bis zu einer Vorregistrierung versiegelt bleiben, und
+ist im Code nicht umgesetzt. Dieser Report beantwortet daher RQ1; zu RQ2 werden keine Ergebnisse berichtet (Abschnitt~\ref{sec:limits}).

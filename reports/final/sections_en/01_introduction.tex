@@ -1,0 +1,54 @@
+\section{Introduction}\label{sec:intro}
+\subsection{Motivation}
+Scientific ideas rarely stay in the field where they first appear. Statistical methods developed by mathematicians are
+used in medicine, models from statistical physics are used in economics, and new materials described by physicists
+are studied by chemists and engineers. Knowing in advance \emph{whether} and \emph{where} a new paper will be taken up
+outside its own field is useful for several audiences:
+\begin{itemize}
+  \item researchers, who want to know which neighbouring communities might find their work relevant;
+  \item funders and libraries, who monitor how knowledge moves between fields;
+  \item research on science itself, which studies how disciplines exchange ideas.
+\end{itemize}
+The question is difficult because most papers are noticed in only a handful of other fields, if at all. A useful
+forecast therefore has to say not only that a paper will spread, but in which of more than 250 possible directions.
+
+\subsection{Research questions}
+The project treats the question as a forecasting problem. For a paper $p$ from Mathematics or Physics, a destination
+subfield $g$ and a forecast moment $t$, a model estimates the probability that $p$ will reach $g$ within $h$ years
+after $t$. ``Reaching'' is measured by citations and defined precisely in Section~\ref{sec:background}.
+
+\textbf{Research question 1 (RQ1).} \emph{Do three kinds of information -- social, citation and semantic -- improve
+out-of-sample forecasts of where a paper's ideas travel, beyond a base model that knows only the paper's age, the size
+of the destination area and similar controls?}
+\begin{itemize}
+  \item \textbf{Social information} describes who wrote the paper and where these people have published before.
+  \item \textbf{Citation information} describes what the paper cites and who has cited it so far.
+  \item \textbf{Semantic information} describes what the paper's text is about.
+\end{itemize}
+
+\textbf{Research question 2 (RQ2)} concerns the \emph{paths} by which ideas arrive, and whether diffusion changed after
+generative AI tools spread. It was planned with five pre-specified analytical layers. It depends on outcomes from 2023
+onwards, which remain sealed until the question has been pre-registered, and it is not implemented in the code. This
+report therefore answers RQ1 only and reports no results for RQ2 (Section~\ref{sec:limits}).
+
+\subsection{What this report contains}
+The report is meant to be readable without other project documents.
+\begin{itemize}
+  \item Section~\ref{sec:background} introduces the data source, its classification of science and the two outcomes.
+  \item Section~\ref{sec:data} describes the sample and the data collection.
+  \item Section~\ref{sec:design} explains how the forecasts are tested in time.
+  \item Section~\ref{sec:models} describes the features and the four models.
+  \item Section~\ref{sec:evaluation} defines every metric used.
+  \item Sections~\ref{sec:results} and \ref{sec:patterns} present the results and the notable patterns.
+  \item Sections~\ref{sec:discussion}--\ref{sec:conclusion} discuss what the results mean, where their limits lie and
+        what remains to be done.
+\end{itemize}
+A glossary is in Appendix~\ref{app:glossary}. Every number in the report is taken from the result files listed in
+Appendix~\ref{app:files}; the larger tables are generated directly from those files.
+
+\subsection{The answer in brief}
+RQ1 can be answered with yes. All three kinds of information improve the forecasts substantially, for both outcomes
+and for both horizons that could be evaluated. The improvement over the baseline is 28\% of the forecast error for a
+first contact and 50\% for a confirmed arrival. Information that is already known when the paper is published
+accounts for most of the gain for contact and for about half of it for arrival. The rest comes from the first
+citations the paper receives. Size and popularity, by contrast, say little about \emph{where} a paper goes.

@@ -1,0 +1,57 @@
+\section{Study design: testing forecasts in time}\label{sec:design}
+\subsection{Why the time order matters}
+A forecast is only honest if it uses information that would have been available at the moment it was made. A model
+that is trained on data from 2018 and then ``predicts'' 2016 can use knowledge of the future, and its accuracy would
+be overstated. All models are therefore trained, tuned and tested in strict time order (a \emph{rolling-origin}
+design). Figure~\ref{fig:design} illustrates the design.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_en/fig1_design.pdf}
+\caption{Time structure of the study. The sample covers papers published 2004--2024. Forecasts are made at the end of
+each origin year from 2012. The example shows the steps for the test year $T=2016$ with a one-year horizon. Citations
+dated 2023 or later are sealed and are never used as outcomes.}\label{fig:design}
+\end{figure}
+
+\subsection{The four steps for one test year}
+For a test year $T$ and a horizon $h$, the same four steps are carried out for every model:
+\begin{enumerate}
+  \item \textbf{Train} on all origin years up to $T-h-1$. For these years the outcome windows end at $T-1$ at the
+        latest, so all their labels are known at the end of year $T$.
+  \item \textbf{Validate} on origin year $T-h$, whose outcome window ends exactly at $T$. On this year the model's
+        settings are chosen (for example the strength of the penalty) and a calibration map is fitted
+        (Section~\ref{sec:models}).
+  \item \textbf{Refit} on all origin years up to $T-h$ with the chosen settings.
+  \item \textbf{Test} on origin year $T$: every pair at risk receives a forecast, and the forecasts are compared with
+        what actually happened in years $T+1, \ldots, T+h$.
+\end{enumerate}
+\textbf{Example ($T=2016$, $h=1$):} train on origin years 2012--2014, validate on 2015 (events in 2016), refit on
+2012--2015 and test on 2016 (events in 2017). The code checks that no training or validation label window ends after
+$T$.
+
+\paragraph{Sampling of non-events for training.} Training sets would be very large, and almost all rows are
+non-events. For training, all events are kept, but for each paper and origin year only 20 non-events are drawn at
+random: 7 from the same field, 7 from the same domain and 6 from other domains. Each sampled non-event receives a
+weight equal to the number of non-events available in its distance class divided by the number drawn. This weight is
+multiplied by the paper's sampling weight. The weighted training set therefore represents the full data without
+bias. Validation and test use \emph{all} rows, weighted by the paper's sampling weight only.
+
+\subsection{Which test years and horizons can be evaluated}
+The test years are 2015, 2016, 2017 and 2018. Not every horizon can be evaluated in every year:
+\begin{itemize}
+  \item \textbf{$h=1$:} all four test years. For $T=2015$ the training years are 2012 and 2013.
+  \item \textbf{$h=3$:} test years 2016--2018 only. For $T=2015$ the training years would have to end in 2011, but the
+        first origin year is 2012.
+  \item \textbf{$h=5$:} no test year. For $T\le 2017$ the training years would end in 2011 or earlier; for $T=2018$
+        the outcome window (2019--2023) reaches into the sealed period.
+\end{itemize}
+
+\paragraph{Held-back and sealed data.}
+\begin{itemize}
+  \item \textbf{Confirmation years 2019--2021:} reserved for a single confirmation test after the model has been
+        frozen. The code refuses to evaluate them until a freeze record exists (decision PD-1). They were not used.
+  \item \textbf{Sealed outcomes:} labels that need citations dated 2023 or later are withheld until RQ2 has been
+        pre-registered.
+  \item \textbf{Exposure of the test years:} the test years 2015--2018 are not untouched. The model was developed on the
+        dry run, which used 320 \emph{different} papers but the same years. The results are therefore a careful
+        development evaluation, not a prospective validation (Section~\ref{sec:limits}).
+\end{itemize}

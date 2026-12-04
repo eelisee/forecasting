@@ -1,0 +1,106 @@
+\section{Notable and unexpected patterns}\label{sec:patterns}
+\subsection{Size and popularity say little about \emph{where} a paper goes}
+The gravity model B1 knows the size of the destination subfield, the paper's citations so far, its age and the
+distance between the fields. It improves on the climatology only slightly (skill 0.021--0.065). In ranking it is even
+\emph{worse} than the climatology in all four main runs. For contact at $h=1$, for example, its top-3 hit rate is
+0.160--0.185, against 0.258--0.275 for B0.
+
+The same holds for M1 base. It reduces the log loss by 12--18\%, yet its top-3 hit rate is below that of B0 in every
+run and every test year. Both models thus forecast better \emph{how much} contact a paper will have in total, but not
+\emph{where}. The climatology knows the pair of origin and destination subfields, and therefore which destinations
+are usual for papers from a given origin.
+
+\subsection{The direction is in the channels}
+For contact at $h=1$, a single channel roughly doubles the top-3 hit rate of M1 base: 0.445--0.455 for the social,
+0.440--0.470 for the citation and 0.384--0.400 for the semantic channel, against 0.205--0.221 for the base. M1 with
+all channels reaches 0.539--0.556 and M2 0.589--0.606. Which subfield a paper reaches shows in its references, in its
+authors' history and in its text, not in its size or popularity.
+
+\subsection{At publication, the text is as informative as the references}
+With all features, the semantic channel (TF-IDF) is the weakest of the three. Ex ante, however, the three channels
+are about equally strong. For contact the text even has the largest last-in gain (0.025, against 0.024 for the social
+and 0.021 for the citation channel; the intervals overlap). The order of the channels in the main runs therefore
+mainly reflects how much the first citations after publication reveal. What a paper \emph{brings with it} is spread
+about evenly over the three channels. This is notable because the text representation is simple and, depending on
+field and year, 15--49\% of the papers have no abstract.
+
+\subsection{Mathematics travels further, physics stays closer}
+Figure~\ref{fig:distance} shows where contacts and confirmed arrivals lead, by distance class. It counts all events up
+to 2022 in the sample (later events are sealed) and is weighted to the population.
+\begin{itemize}
+  \item \textbf{Mathematics:} 46\% of the contacts lead into another domain (life, health or social sciences), 37\% to
+        other fields of the Physical Sciences (for example computer science, engineering or physics) and 18\% to other
+        subfields of mathematics.
+  \item \textbf{Physics:} only 16\% lead into another domain, 62\% to other fields of the Physical Sciences (for example
+        engineering, materials science or chemistry) and 22\% to other subfields of physics.
+\end{itemize}
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_en/fig6_distance.pdf}
+\caption{Distance between origin and destination for contacts and confirmed arrivals up to 2022, weighted to the
+population. Domains: Physical, Life, Health and Social Sciences.}\label{fig:distance}
+\end{figure}
+
+Figure~\ref{fig:destinations} shows the ten most frequent destination fields in the one-year test years. For
+mathematics, medicine is the most frequent destination after mathematics itself (15.7\% of the weighted contacts),
+ahead of engineering (12.3\%) and computer science (10.4\%). For physics, other physics subfields (23.1\%),
+engineering (19.4\%) and materials science (17.6\%) lead.
+
+\begin{figure}[H]\centering
+\includegraphics[width=\textwidth]{figures_en/fig7_destinations.pdf}
+\caption{The ten most frequent destination fields of contacts, test years 2015--2018 ($h=1$), weighted to the
+population. In brackets: observed over expected contacts according to M1 with all channels.}\label{fig:destinations}
+\end{figure}
+
+This difference has two consequences for the model.
+\begin{itemize}
+  \item \textbf{Ranking.} The destinations of physics papers are easier to hit (Table~\ref{tab:ranks}). For contact at
+        $h=1$, half of the actual contacts from physics are among the three highest forecasts of M1 (median rank 3),
+        but from mathematics only among the eight highest (median rank 8).
+  \item \textbf{Level.} M1 underestimates the contacts of mathematics papers by 8.5\% overall (O/E 1.085). The gap is
+        largest for the social sciences (1.20), economics (1.37) and psychology (1.28). For physics the overall level
+        is right (1.009), and for the eight most frequent destination fields O/E lies between 0.94 and 1.09. For
+        confirmed arrival the pattern is similar (mathematics 1.105, physics 1.004). These values are pooled over the
+        test years and have no intervals.
+\end{itemize}
+
+\begin{table}[H]\centering\small
+\caption{Rank of the subfields actually reached among the forecasts of M1 with all channels (calibrated; unweighted
+events in the sample). Top-3: share of events whose subfield is among the paper's three highest forecasts in that
+year.}\label{tab:ranks}
+\resizebox{\textwidth}{!}{\begin{tabular}{lrcccrccc}\toprule
+ & \multicolumn{4}{c}{Mathematics} & \multicolumn{4}{c}{Physics}\\\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+Run & events & top-3 & top-10 & median rank & events & top-3 & top-10 & median rank\\\midrule
+\tabinput{tables_en/ranks.tex}
+\bottomrule\end{tabular}}\end{table}
+
+\subsection{The higher skill for mathematics depends on later information}
+With all features the skill is higher for mathematics than for physics; ex ante it is not. The advantage therefore
+comes from the features that describe diffusion already under way. Consistent with this, the gravity model, which uses
+citations to date, helps much more for mathematics (0.042--0.126 against 0.007--0.031). A higher skill does not mean
+that the forecasts hit better. In ranking, physics is ahead in every run. Skill measures the improvement over the
+climatology, and the climatology itself is weaker for the widely spread mathematics (log score 0.002683 against
+0.002324 for contact at $h=1$).
+
+\subsection{A common shock in 2016 for contact}
+In 2016 all models forecast 11--16\% too few contacts, including the climatology. This is not an error of single
+models but a change in level that the training data did not contain. For confirmed arrival there is no such shock
+(B0: O/E 1.048).
+
+The recalibration behaves in an instructive way here. Without recalibration, M1 has almost exactly the right level
+for contact in 2016 (O/E 0.996). The isotonic map, fitted on the previous year, made the level worse in that year. In
+2015, by contrast, it improved the level markedly (M1 from 0.884 to 1.015). The map corrects the level only as well
+as the validation year resembles the test year.
+
+\subsection{Longer horizons: the same skill, but a drifting level}
+The skill hardly changes from $h=1$ to $h=3$ (contact 0.278 and 0.285, arrival 0.499 and 0.495; the year 2015 is
+missing at $h=3$). The number of events, however, grows over the years. For contact at $h=1$ it rises from 1,701 in
+2015 to 2,197 in 2018 (+29\%), with almost the same number of pairs. At $h=3$, three years lie between the validation
+year and the test year, and in 2017 and 2018 the models forecast 11--29\% too few events. The ranking of the
+destinations is preserved (top-3 hit rate of M1 for contact at $h=3$: 0.590--0.600). Only the absolute probabilities
+are too low.
+
+\subsection{What is not unusual}
+The sensitivity analysis for rows outside the training range (D10) affects at most 0.56\% of the rows and changes no
+result. There is no sign of overfitting of the flexible model: M2 is the best model in every run and every test year
+in which it is included.

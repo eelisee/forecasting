@@ -1,0 +1,54 @@
+\section{Limitationen}\label{sec:limits}
+\paragraph{Umfang der Auswertung.} Alle geplanten Läufe sind abgeschlossen. Dabei gelten folgende Einschränkungen:
+\begin{itemize}
+  \item Für $h=5$ ist auf den Entwicklungsjahren kein Testjahr auswertbar.
+  \item Für $h=3$ gibt es nur drei Testjahre (2016--2018).
+  \item Die Ex-ante-Läufe enthalten nur B0 und M1, wie in der Spezifikation vorgesehen.
+  \item Die Ergebnisse je Testjahr und je Zielfeld sind Punktschätzer ohne Intervall.
+  \item Unterschiede zwischen Mathematik und Physik wurden nicht formal getestet.
+  \item Ereigniszahlen und Ränge in Tabelle~\ref{tab:raenge} sind ungewichtete Zählungen der Stichprobe. Skill, O/E,
+        Ereignisraten und die Anteile der Zielgebiete sind gewichtet.
+  \item Die Verteilung der Kontakte nach Abstand (Abschnitt~\ref{sec:muster}) verwendet nur Ereignisse bis 2022, weil spätere
+        Outcomes versiegelt sind.
+\end{itemize}
+
+\paragraph{Was fehlt.} Mehrere Bestandteile der ursprünglichen Spezifikation sind nicht umgesetzt; der Report stellt sie
+nicht als vorhanden dar:
+\begin{itemize}
+  \item \textbf{RQ2:} die Ankunftspfade mit fünf analytischen Ebenen.
+  \item \textbf{Feldpaar-Flüsse:} Sie benötigen eine eigene Erhebung.
+  \item \textbf{Klassifikator-Robustheit:} der Abgleich mit dem alten OpenAlex-Klassifikator.
+  \item \textbf{Establishment:} das sekundäre Outcome.
+  \item \textbf{Embeddings} als Alternative zu TF-IDF.
+\end{itemize}
+
+\paragraph{Datenbasis und Klassifikation.} Alle Gebiete stammen aus der automatischen Themenzuordnung von OpenAlex. Fehler
+dieser Zuordnung wirken direkt auf die Outcomes: Ein Kontakt verlangt nur eine Konfidenz von 0,9 für das Zielgebiet unter
+den Themen eines zitierenden Werks. Rund ein Drittel der Mathematik-Artikel und ein Viertel der Physik-Artikel in der
+Stichprobe haben keinen Abstract; für sie beruht der semantische Kanal nur auf dem Titel. Etwa 13\,\% haben keine
+Referenzliste, sodass der Zitationskanal leer bleibt. Fehlende Angaben sind als Merkmale gekennzeichnet und nicht
+imputiert. Ob ein Kanal bei Arbeiten mit vollständigen Daten mehr beiträgt, ist damit eine offene Frage, keine Erkenntnis.
+
+\paragraph{Stichprobe.} Die Schichtung nach Zitationszahl verwendet die Zitationszahl zum Zeitpunkt der Erhebung (2026).
+Sie ist also eine Information aus der Zukunft der Prognosejahre. Die Auswahl hängt damit vom späteren Erfolg ab. Die
+Gewichte korrigieren das für Schätzungen über die Grundgesamtheit, aber nicht für die Frage, welche Arbeiten überhaupt
+beobachtet werden. Vergleiche zwischen Modellen auf denselben Beobachtungen sind davon weniger betroffen als absolute
+Ereignisraten.
+
+\paragraph{Evaluation.} Die Bewertung folgt einem vorab festgelegten, zeitlich strengen Schema. Es gibt aber Einschränkungen:
+\begin{itemize}
+  \item \textbf{Kein unberührter Holdout:} Die Entwicklungs-Testjahre 2015--2018 dienten auch der Modellentwicklung,
+        allerdings nur an einem getrennten Probelauf mit 320 Arbeiten. Die Bestätigungsjahre 2019--2021 sind gesperrt;
+        die Jahre 2019--2021 wurden im Probelauf einmal angesehen. Die Ergebnisse sind daher als sorgfältige
+        Entwicklungsbewertung zu lesen, nicht als prospektive Validierung.
+  \item \textbf{Keine prospektiven Prognosen:} Es wurden keine echten Vorhersagen für künftige Jahre abgegeben und später
+        geprüft.
+  \item \textbf{Bestätigte Ankunft:} Die akkumulierten Zitationsmerkmale können bereits die erste der beiden nötigen
+        Zitationen sehen. Die Ex-ante-Variante zeigt, wie groß dieser Anteil höchstens ist: Der Skill von M1 sinkt von 0,499
+        auf 0,280. Wie viel davon Überschneidung und wie viel legitime Information ist, lässt sich nicht trennen
+        (Abschnitt~\ref{sec:diskussion}).
+\end{itemize}
+
+\paragraph{Interpretation.} Die Kanalvergleiche zeigen, welche Information die Prognose verbessert, nicht warum Ideen
+wandern. Ein Beitrag des sozialen Kanals belegt keinen kausalen Effekt von Kooperationen. Die Kanäle sind korreliert, daher
+hängt der Beitrag eines Kanals davon ab, welche anderen bereits im Modell sind; deshalb werden mehrere Zerlegungen berichtet.

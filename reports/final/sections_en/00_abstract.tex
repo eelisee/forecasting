@@ -1,0 +1,28 @@
+\begin{abstract}
+\noindent Scientific results often travel beyond the field in which they were produced. A method from numerical
+analysis may be adopted in fluid mechanics, and a technique from particle physics may end up in medical imaging. This
+project asks whether such movements can be \emph{forecast}. It also asks which kinds of information make the
+forecasts better.
+
+We study a stratified random sample of 42,000 journal articles from Mathematics and from Physics and Astronomy,
+published 2004--2024 and retrieved from the open bibliographic database OpenAlex. Each year, and for every other subfield of science
+that the paper has not yet reached (up to 251), a model estimates the probability that the paper will be cited from that subfield
+within the next one or three years. Two events are forecast: a first \emph{contact} (one citing work from the
+subfield) and a \emph{confirmed arrival} (two citing works from the subfield that have no author in common). The forecasts use three
+kinds of information: \emph{social} (the authors' publication history), \emph{citation} (the paper's references and
+the citations it has received) and \emph{semantic} (the similarity of its text to each subfield). They are evaluated
+strictly out of sample on the forecast years 2015--2018, against a climatology baseline that knows only typical
+rates between pairs of fields.
+
+The main model, a penalised logistic regression, reduces the forecast error (log loss) against the climatology by
+27.8\% for contact and 49.9\% for confirmed arrival at a one-year horizon, with similar values at three years. A
+gradient-boosting model adds 2.5 to 3.9 percentage points. A gravity model based on field size and the paper's
+popularity achieves only 2--7\%. When only information available at publication is used, the reduction is 21.3\% for
+contact and 28.0\% for arrival, and the three kinds of information contribute about equally. Early citations explain
+the rest. For confirmed arrival they partly overlap with the event being forecast, so the higher figure is best read
+as an upper bound. Papers from mathematics spread much more widely than papers from physics: almost half of their
+contacts are with the life, health and social sciences. Their destinations are therefore harder to rank, and the model
+underestimates their contacts with the social sciences. The results are stable across forecast years, horizons, the
+two fields and a sensitivity analysis. They describe forecasting skill, not causal effects. They have not yet been
+confirmed on held-out years or in a prospective test.
+\end{abstract}

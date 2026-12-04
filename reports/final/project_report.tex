@@ -1,0 +1,37 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{polyglossia}\setdefaultlanguage[spelling=new]{german}
+\usepackage{fontspec,amsmath}\emergencystretch=3em
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{booktabs,graphicx,hyperref,caption}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}
+\title{Wohin wandern Ideen?\\[0.3em]\large Prognose der Diffusion von Arbeiten aus Mathematik und Physik in andere Fachgebiete}
+\author{Universitätsprojekt -- Abschlussreport}
+\date{22.~November 2026}
+\begin{document}
+\maketitle
+\input{sections/01_zusammenfassung}
+\input{sections/02_frage}
+\input{sections/03_daten}
+\input{sections/04_modell}
+\input{sections/05_ergebnisse}
+\input{sections/06_muster}
+\input{sections/07_diskussion}
+\input{sections/08_limitationen}
+\input{sections/09_fazit}
+\appendix
+\section*{Anhang: Dateien und Reproduktion}
+Alle Zahlen stammen aus den folgenden Dateien:
+\begin{itemize}
+  \item Harvest-Tabellen in \texttt{data/university/normalized/};
+  \item Kostenprotokoll in \texttt{data/university/raw/http\_cache.sqlite};
+  \item Evaluationsläufe in \texttt{data/university/runs/};
+  \item daraus erzeugte Zusammenfassungen in \texttt{reports/final/results/}: je Lauf (C1, C3, A1, A3, C1\_exante,
+        A1\_exante) die gepoolten Werte, die Werte je Ursprungsfeld, je Zielfeld und die Ränge der Ereignisse
+        (\texttt{scripts/final\_summaries.py}); außerdem die Datenbeschreibung je Feld und Jahr und die Verteilung der
+        Kontakte nach Abstand bis 2022 (\texttt{events\_by\_distance\_to2022.csv}).
+\end{itemize}
+Die Läufe für $h=5$ (C5, A5) enthalten keine Prognosen. Die Datei \texttt{events\_by\_distance.csv} zählt auch Ereignisse aus
+dem versiegelten Zeitraum ab 2023 und wird im Report nicht verwendet.
+Reproduktion (offline): \texttt{caffeinate -i scripts/run\_final\_analysis.sh}. Das Modell beschreibt
+\texttt{docs/reports/current\_model\_explained.pdf}; die Entscheidungen stehen in \texttt{docs/decision\_register.md}.
+\end{document}

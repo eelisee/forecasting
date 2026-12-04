@@ -1,0 +1,41 @@
+# Coverage audit (Part A, A4). Plan and offline evaluation only: no request is ever sent by the current code.
+# The spending cap is deliberately 0: nothing can be spent until the owner approves a cap and raises it here.
+# D2 (21 Nov 2026): Computer Science removed from the audit (not part of the university harvest).
+profile: audit
+source:
+  spend_limit_usd: 0.10    # approved by the owner on 21 Nov 2026 (maximum for the audit; no automatic increase)
+  daily_limit_usd: 0.10
+  require_reported_cost: true   # stop if a paid response does not report its cost (live-test safeguard)
+  max_retries: 10
+  max_backoff_s: 300
+sample:                     # required by the settings schema; the audit takes its quotas from the university profile
+  origin_fields:
+    - {id: 26, name: Mathematics}
+    - {id: 31, name: Physics and Astronomy}
+  publication_years: [2004, 2024]
+  papers_per_field_year: 1000
+audit:
+  fields:
+    - {id: 26, name: Mathematics}
+    - {id: 31, name: Physics and Astronomy}
+  years: [2004, 2024]
+  citing_years: [2004, 2025]
+  samples_per_field_year: 2
+  cost_projection_years: [2006, 2010, 2014, 2018, 2022]
+  periods: [[2004, 2008], [2009, 2013], [2014, 2018], [2019, 2024]]
+  resolvability_subsample: true
+  resolvability_refs_per_period: 400
+  flow_probe_subfield: 2604
+  flow_years: [2008, 2011]
+  demo_dois:
+    - 10.48550/arXiv.1706.03762     # Vaswani et al. 2017, "Attention Is All You Need" (arXiv record)
+    - 10.1038/nphys4035             # Carrasquilla & Melko 2017, Nature Physics
+    - 10.1126/science.aag2302       # Carleo & Troyer 2017, Science
+  proposed_cap_usd: 0.10            # owner-approved audit cap (21 Nov 2026); equals source.spend_limit_usd
+  criteria:
+    P1:   {status: "reported only (D1, 21 Nov): 70%, never excludes", hard: false, min_share: 0.70}   # abstracts
+    P1S:  {status: "decision D1 (21 Nov): exclude field-year below 50%", hard: true, exclude_below: 0.50}
+    P2:   {status: proposal, hard: true, min_share: 0.70}                          # references (number proposed)
+    P3:   {status: proposal, hard: true, min_achievable: 950}                      # achievable stratified draw
+    P4:   {status: proposal, hard: false, min_share: 0.95, lower_bound_min: 0.90}  # authors, per 5-year period
+    P5:   {status: proposal, hard: false, min_share: 0.95}                         # resolvable references
